@@ -2,6 +2,10 @@
 // How many Classes 1-3 multiple-choice questions get pictures from the picture dictionary (js/picdict.js)?
 //
 //   node scripts/check-pictures.js          full report
+//   node scripts/check-pictures.js --list    every question that gets a picture above it, one per line, for review:
+//                                            class, subject, chapter, picture, question, right answer, all options.
+//                                            A picture above a question must never answer it or argue with it, so this
+//                                            list is what a teacher reads to check that. Pipe it to a file.
 //   (scripts/validate.js runs it with --brief: the totals only. It never fails the build.)
 //
 // Per class and subject: questions whose options ALL have pictures (shown as picture answers), questions with a picture of
@@ -15,6 +19,8 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 const brief = process.argv.includes("--brief");
+const listMode = process.argv.includes("--list");
+const listed = [];
 
 const ctx = vm.createContext({ console });
 ctx.globalThis = ctx;
@@ -55,7 +61,7 @@ for (const cls of [1, 2, 3]) {
         r.q++;
         total.q++;
         if (opts) { r.all++; total.all++; }
-        if (qp) { r.qp++; total.qp++; }
+        if (qp) { r.qp++; total.qp++; if (listMode) listed.push([cls, subject, ch.id, qp.key || qp.label, String(q.q).replace(/\s+/g, " "), q.options[q.answer], q.options.join(" | ")].join("\t")); }
         if (opts && qp) { r.both++; total.both++; }
         if (!opts && !qp) { r.none++; total.none++; }
         if (!opts) {
@@ -72,6 +78,12 @@ for (const cls of [1, 2, 3]) {
       }
     }
   }
+}
+
+if (listMode) {
+  // Written in one synchronous go: console.log + process.exit() loses the tail when the output is piped to a file.
+  fs.writeSync(1, [["class", "subject", "chapter", "picture", "question", "right answer", "options"].join("\t"), ...listed].join("\n") + "\n");
+  process.exit(0);
 }
 
 const pc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "n/a");

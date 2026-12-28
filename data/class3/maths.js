@@ -1420,7 +1420,7 @@ StudyData.add(3, "maths", {
           explain: "4 pictures × 5 children = 20 children."
         },
         {
-          q: "What does the key of a pictograph tell us?",
+          q: "What does the key of a pictograph tell us?", noQPic: true,
           options: ["How many children are in the class", "What each picture stands for", "The name of the survey", "The colour of the pictures"],
           answer: 1,
           explain: "The key tells us how many things one picture stands for."

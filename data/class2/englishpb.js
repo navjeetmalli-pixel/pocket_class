@@ -1874,7 +1874,7 @@ StudyData.add(2, "englishpb", {
           "explain": "The monitor is the screen."
         },
         {
-          "q": "Which part has letters on its keys?",
+          "q": "Which part has letters on its keys?", "noQPic": true,
           "options": [
             "Monitor",
             "Mouse",

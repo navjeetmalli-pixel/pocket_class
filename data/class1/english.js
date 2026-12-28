@@ -819,7 +819,7 @@ StudyData.add(1, "english", {
         },
         { q: "Which is an action word?", options: ["table", "jump", "red", "apple"], answer: 1, explain: "Jump tells what we do." },
         {
-          q: "Which game is played on boxes with numbers?",
+          q: "Which game is played on boxes with numbers?", noQPic: true,
           options: ["cricket", "kite", "hopscotch", "chess"],
           answer: 2,
           explain: "Hopscotch is played on boxes."

@@ -139,3 +139,61 @@ test("Class 6 gets none of it: no note, term, chapter-list or plan pictures", as
   await page.goto("/#/");
   await expect(page.locator(".auto-pic, .plan-art")).toHaveCount(0);
 });
+
+// A picture above a question must never answer it or argue with it (PicDict.forQuestion, js/picdict.js).
+// The one that started this: "What did Anandi see from her window?" with the answer "a rainbow", above a window
+// that had a bright sun in it.
+test("question pictures: none that counts, decides or contradicts the answer", async ({ page }) => {
+  await start(page, 1);
+  const r = await page.evaluate(() => {
+    const k = (q, options, answer = 0, extra = {}) => {
+      const x = PicDict.forQuestion({ q, options, answer, ...extra });
+      return x ? x.key : null;
+    };
+    return {
+      // still works: a plain noun that is in neither the question's answer nor any option
+      plainCat: k("What did the cat sit on?", ["a mat", "a box", "a bed", "a hat"]),
+      plainHen: k("What sound does a hen make?", ["cluck", "moo", "baa", "caw"]),
+      // counting questions keep their picture (a Class 1 child may count it), so the drawing must show the true
+      // number -- see the ant's six legs and the rainbow's seven bands in the next test
+      countable: k("How many legs does an ant have?", ["six", "two", "four", "eight"]),
+      // singular / plural and pronouns: one drawn thing answers them by itself
+      these: k("___ are my shoes.", ["These", "This", "That", "It"]),
+      they: k("The boys are happy. ___ are playing.", ["They", "He", "She", "It"]),
+      vachan: k("'बच्चे' शब्द कौन-सा वचन है?", ["बहुवचन", "एकवचन"]),
+      // how it looked or felt: the drawn face, colour or shape would decide it
+      feel: k("How does the child feel on the swing?", ["Happy", "Sad", "Angry", "Afraid"]),
+      kaisa: k("नदी कैसी थी?", ["सूखी", "भरी", "नीली", "गहरी"]),
+      // the sky drawing has a sun and clouds in it; a family, a bowl of fruit and marbles show a set number
+      sky: k("Which of these do we see in the night sky?", ["Moon", "Sun", "Kite", "Aeroplane"]),
+      fruit: k("Which of these is a fruit?", ["Grapes", "Onion", "Potato", "Radish"]),
+      // a drawn person is never the person the question is about
+      man: k("Who is the Father of the Nation?", ["Mahatma Gandhi", "Nehru", "Tagore", "Bose"]),
+      // the flag on a single question
+      noQPic: k("What did the cat sit on?", ["a mat", "a box", "a bed", "a hat"], 0, { noQPic: true }),
+    };
+  });
+  expect(r.plainCat).toBe("item:cat");
+  expect(r.plainHen).toBe("item:hen");
+  expect(r.countable).toBe("item:ant");
+  for (const key of ["these", "they", "vachan", "feel", "kaisa", "sky", "fruit", "man", "noQPic"]) {
+    expect(r[key], `${key} should get no picture above the question`).toBeNull();
+  }
+});
+
+test("drawings: the rainbow has seven colours and the window shows no weather", async ({ page }) => {
+  await start(page, 1);
+  const r = await page.evaluate(() => ({
+    rainbow: PicDict.forText("rainbow", { decorative: true }).svg,
+    window: PicDict.forText("window", { decorative: true }).svg,
+    ant: PicDict.forText("ant", { decorative: true }).svg,
+  }));
+  // Seven bands, VIBGYOR: the chapters teach seven colours.
+  expect(r.rainbow.match(/stroke-width="5\.4"/g)).toHaveLength(7);
+  for (const c of ["#e5473d", "#f59a23", "#ffc933", "#4caf50", "#3b82e0", "#3f51b5", "#8e44c8"]) expect(r.rainbow).toContain(c);
+  // No sun: it used to sit in the glass and contradict questions about what was seen through the window.
+  expect(r.window).not.toContain("#ffc933");
+  // Six legs, as the chapters teach: a side view with three told a counting child the wrong answer.
+  // Only the three far-side legs are drawn in this lighter brown, so finding it means all six are there.
+  expect(r.ant).toContain("#8a5a40");
+});

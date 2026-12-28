@@ -148,7 +148,7 @@ StudyData.addPractice(3, "english", {
     mcq: [
       { q: "What would the big child do with the big laddoo?", options: ["Throw it into the sea","Eat it","Hide it","Share it"], answer: 0, explain: "The big child throws it into the big sea.", level: 1 },
       { q: "What sound is made at the end of the poem?", options: ["Boom","Splish-splash","Ring","Meow"], answer: 1, explain: "The poem ends with a BIG SPLISH-SPLASH.", level: 1 },
-      { q: "What is a laddoo?", options: ["A toy","A fruit","A round sweet","A game"], answer: 2, explain: "A laddoo is a round Indian sweet.", level: 1 },
+      { q: "What is a laddoo?", noQPic: true, options: ["A toy","A fruit","A round sweet","A game"], answer: 2, explain: "A laddoo is a round Indian sweet.", level: 1 },
       { q: "Which word describes a laddoo?", options: ["square", "loud", "long", "sweet"], answer: 3, explain: "A laddoo tastes **sweet**.", level: 1 },
       { q: "Which dish is made of rice and lentils?", options: ["Khichdi", "Rasgulla", "Halwa", "Jalebi"], answer: 0, explain: "Khichdi is cooked with rice and lentils.", level: 1 },
       { q: "Which word begins with the blend ‘pl’?", options: ["cloud","plum","blue","clock"], answer: 1, explain: "**Plum** begins with p and l.", level: 2 },

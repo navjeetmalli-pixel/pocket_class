@@ -18,13 +18,25 @@
      6. everything else in the table below -> Pics.item(name). The item is looked up in Pics.names AT RUNTIME, so a word
         simply has no picture until its drawing exists.
 
-   Question pictures (forQuestion), only for questions that have no picture of their own and are not marked noPic:
+   Question pictures (forQuestion), only for questions that have no picture of their own and are not marked noPic
+   (no pictures at all for that question) or noQPic (picture answers are still fine, just nothing above the question --
+   use it when the word is meant in another sense, as in "jag" the world rather than a jug, or the key of a pictograph):
      (a) a shape word in the question shows that shape;
      (b) otherwise exactly one picturable noun that is NOT in any option shows that noun
          ("How many legs does a hen have?" shows a hen; body parts, places like home and school, and colour questions never do);
      two nouns compared ("Which is shorter: a cricket bat or a pencil?") show nothing here, because their options carry the pictures;
      the picture is never one that is in the correct answer or in any other option (it would give the answer away);
      questions with numbers in them (word problems) get none.
+     Nothing is shown above these either, because the drawing would answer the question or argue with it:
+       - singular / plural and pronoun questions (vachan, "___ are my shoes", "The boys ... ___ are playing"): one drawn
+         thing quietly says "singular";
+       - "how did it look / feel?" questions (kaisa, kiho-jiha): the drawn face, colour or shape would decide it;
+       - the drawings in NOT_ABOVE_Q (see the list in the code): the sky (it has a sun and clouds in it), fruit, family,
+         marbles, and people (a drawn person is never the person a question is about, and a drawn face is happy or sad).
+     A counting question DOES keep its picture, so a Class 1 child can count it: that makes the drawing a promise, and
+     the ant has six legs and the rainbow seven bands because of it.
+     One question can opt out with noQPic: true (picture answers stay, nothing above the question) when a word is meant
+     in another sense -- "jag" the world and not a jug, the key of a pictograph and not a door key.
 
    ---------------------------------------------------------------------------------------------------------------
    FOR THE TEACHER'S REVIEW: every Hindi and Punjabi word below, with the picture it shows. The table lines read
@@ -726,10 +738,28 @@
     return out;
   }
 
+  /* Drawings that are never shown ABOVE a question (they are still fine as an answer card or in notes).
+     Each one shows more than its own word says, so it quietly answers the question or argues with it:
+       sky      a blue sky WITH a sun and clouds ("What do we see in the night sky?")
+       fruit    a bowl of particular fruits ("Which of these is a fruit?")
+       family   one particular family of three ("How many people are in Meena's family?")
+       marbles  one particular number of marbles
+       people   a drawn person is never the person a question is about -- "Who is the Father of the Nation?" is not this
+                man, Rani in a story is a girl and not a crowned queen, Chanda Mama is the moon and not an uncle -- and
+                a drawn face is happy or sad, which decides questions about how someone felt.
+     Jobs (farmer, doctor, teacher, police, scientist) stay: they name what the person does, which is the point. */
+  var NOT_ABOVE_Q = { sky: 1, fruit: 1, family: 1, marbles: 1, baby: 1, child: 1, children: 1, boy: 1, girl: 1, man: 1, woman: 1, uncle: 1, king: 1, queen: 1 };
+
   function forQuestion(it) {
-    if (!it || it.noPic || it.pic || typeof it.q !== "string" || !Array.isArray(it.options) || !root.Pics) return null;
-    var q = it.q.replace(/\*\*/g, ""), ctx = (q + " " + it.options.join(" ")).toLowerCase(), qs, taken = {}, shapes = {}, nouns = {}, list, d, answer, k, picked, svg;
+    if (!it || it.noPic || it.noQPic || it.pic || typeof it.q !== "string" || !Array.isArray(it.options) || !root.Pics) return null;
+    var q = it.q.replace(/\*\*/g, ""), ctx = (q + " " + it.options.join(" ")).toLowerCase(), ql, qs, taken = {}, shapes = {}, nouns = {}, list, d, answer, k, picked, svg;
     if (/\d/.test(q) || NUMWORDS.test(q.toLowerCase())) return null; // word problems about amounts: the numbers matter, not a picture
+    ql = q.toLowerCase();
+    // Singular / plural and pronoun questions (vachan, this / these, he / they): one drawn thing answers them by itself.
+    if (/\bsingular\b|\bplural\b|\u0935\u091a\u0928|\u0a35\u0a1a\u0a28/.test(ql) ||
+      it.options.some(function (o) { return /^(this|that|these|those|he|she|it|they|them|his|her|their)$/i.test(String(o).trim()); })) return null;
+    // "How did it look / feel?": the face, colour or shape in the drawing would decide the answer.
+    if (/how (?:do|does|did|is|are|was|were)[^?]*\b(feel|feels|felt|look|looks|looked|seem)\b|\u0915\u0948\u0938[\u093e\u0940\u0947]|\u0a15\u0a3f\u0a39\u0a4b|\u0a15\u0a3f\u0a35\u0a47\u0a02/.test(ql)) return null;
     // "What colour is the sun?": a picture of the thing would show the colour and give the answer away
     if (it.options.some(function (o) { var dd = describe(o, ctx, it.options); return dd && dd.kind === "colour"; })) return null;
     qs = scan(q, ctx, it.options);
@@ -746,7 +776,7 @@
     qs.forEach(function (x) {
       if (taken[x.d.key]) return;
       if (x.d.kind === "shape") shapes[x.d.key] = x.d;
-      else if (x.d.kind === "item" && !x.d.body && !x.d.abstract) nouns[x.d.key] = x.d; // body parts ("legs of a hen") are never the picture
+      else if (x.d.kind === "item" && !x.d.body && !x.d.abstract && !NOT_ABOVE_Q[x.d.name]) nouns[x.d.key] = x.d; // body parts ("legs of a hen") are never the picture
     });
     list = Object.keys(shapes).map(function (k2) { return shapes[k2]; });
     if (list.length !== 1) {

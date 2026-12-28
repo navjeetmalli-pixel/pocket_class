@@ -863,7 +863,7 @@ StudyData.add(2, "english", {
           explain: "The poem begins with a red bicycle."
         },
         {
-          q: "What sound does the bell make?",
+          q: "What sound does the bell make?", noQPic: true,
           options: ["tick, tock", "trin, trin, trin", "moo, moo", "ding, dong"],
           answer: 1,
           explain: "The bell goes trin, trin, trin."
@@ -1061,7 +1061,7 @@ StudyData.add(2, "english", {
           answer: 0,
           explain: "She heard its musical sound."
         },
-        { q: "What was in the glass?", options: ["water", "orange juice", "milk", "tea"], answer: 1, explain: "She tasted it and said it was orange juice." }
+        { q: "What was in the glass?", noQPic: true, options: ["water", "orange juice", "milk", "tea"], answer: 1, explain: "She tasted it and said it was orange juice." }
       ]
     },
     {

@@ -68,7 +68,7 @@ StudyData.addPractice(1, "english", {
         level: 2
       },
       {
-        q: "In hopscotch, you put your foot outside the box. What happens?",
+        q: "In hopscotch, you put your foot outside the box. What happens?", noQPic: true,
         options: ["You win.", "You are out.", "You sleep.", "You get a prize."],
         answer: 1,
         explain: "A foot outside the box means out.",
@@ -320,7 +320,7 @@ StudyData.addPractice(1, "english", {
         level: 1
       },
       { q: "Which bird is small?", options: ["sparrow", "peacock", "crow", "parrot"], answer: 0, explain: "A sparrow is a small bird.", level: 1 },
-      { q: "What does a parrot have that is red?", options: ["wings", "beak", "legs", "tail"], answer: 1, explain: "A parrot has a red beak.", level: 2 },
+      { q: "What does a parrot have that is red?", noQPic: true, options: ["wings", "beak", "legs", "tail"], answer: 1, explain: "A parrot has a red beak.", level: 2 },
       { q: "Which is a wild animal?", options: ["cow", "hen", "tiger", "dog"], answer: 2, explain: "A tiger lives in the jungle.", level: 2 },
       { q: "What is the last sound in 'rat'?", options: ["r", "a", "s", "t"], answer: 3, explain: "Rat ends with t.", level: 2 },
       {

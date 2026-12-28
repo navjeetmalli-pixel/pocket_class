@@ -183,6 +183,13 @@ StudyData.addPractice(10, "maths", {
 ```
 
 - `type` is optional: "short", "long", "case", "hots".
+- Pictures (Classes 1-3 only, from the picture dictionary in `js/picdict.js`): they are added automatically. Two
+  optional flags turn them off for one question. `noPic: true` means no picture at all. `noQPic: true` keeps the
+  picture answer cards but shows nothing above the question -- use it when a word in the question means something
+  else than the thing that would be drawn ("jag" the world, not a jug; the key of a pictograph, not a door key; the
+  boxes of hopscotch, not a carton), or when the drawing would hand over the answer ("What is in a matchbox?").
+  The common cases need no flag: counting questions, singular/plural and pronoun questions, "how did it look or
+  feel" questions, drawings of people, and the sky, fruit, family and marbles drawings are all left out already.
 - `keepOrder: true` is only for questions whose options must stay in order (assertion–reason). Only these may use
   "Both A and R…" style options.
 - Maths and physics chapters also get unlimited generated questions from `js/gen.js` (same formula, new numbers).

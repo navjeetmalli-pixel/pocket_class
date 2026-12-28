@@ -431,7 +431,10 @@
       E(76, 22, 14, 11, c, "r", ' transform="rotate(-15 76 22)"') + L("M88 24L97 20M93 22L97 26", RED, 2) + eye(76, 16, 3.2) + SHN(70, 17, 3, 5, 0, 0.5);
   };
   I.ant = function () {
-    var c = "#6b3f2a", s = SH(32, 90), l = "";
+    // Six legs: three on the far side, then three nearer ones over them. The chapters teach six, so a side view
+    // showing only three told a child counting them the wrong answer.
+    var c = "#6b3f2a", far = "#8a5a40", s = SH(32, 90), l = "";
+    [[36, 54, 20, 72], [48, 56, 48, 76], [60, 54, 74, 72]].forEach(function (q) { l += T("M" + q[0] + " " + q[1] + "Q" + (q[0] + (q[2] - q[0]) * 0.3) + " " + (q[1] + 6) + " " + q[2] + " " + q[3], far, 2.2); });
     [[34, 60, 18, 84], [46, 62, 46, 88], [58, 60, 74, 84]].forEach(function (q) { l += T("M" + q[0] + " " + q[1] + "Q" + (q[0] + (q[2] - q[0]) * 0.3) + " " + (q[1] + 6) + " " + q[2] + " " + q[3], c, 2.6); });
     return s + l + T("M70 40Q64 24 52 20M74 40Q80 24 90 22", c, 2) + Ci(22, 56, 18, c, "r") + Ci(46, 56, 11, c, "r") + Ci(68, 50, 13, c, "r") + eye(72, 46, 3.4) + smile(72, 57, 4, "#d9a98c") + SHN(18, 48, 4, 6, 20, 0.5);
   };
@@ -579,7 +582,8 @@
     return SH(34) + Rc(20, 6, 60, 86, 3, "#8a5a2b", "l") + Rc(26, 12, 48, 80, 2, "#c68a4c", "l") + Rc(32, 18, 16, 28, 3, "#a9733a", "l") + Rc(52, 18, 16, 28, 3, "#a9733a", "l") + Rc(32, 52, 16, 32, 3, "#a9733a", "l") + Rc(52, 52, 16, 32, 3, "#a9733a", "l") + Ci(68, 54, 4, YELLOW, "r") + SHN(34, 24, 3, 5, 0, 0.45);
   };
   I.window = function () {
-    return SH(36, 94) + Rc(10, 8, 80, 82, 5, "#f4ece0", "l") + Rc(18, 16, 64, 66, 3, "#8ccdf2", "l") + PN("M18 70C34 60 56 64 82 56L82 82L18 82Z", "#6fbe6a") + Ci(66, 32, 7, YELLOW, "r", ' stroke="none"') + Rc(47, 16, 6, 66, 0, "#f4ece0", "l") + Rc(18, 46, 64, 6, 0, "#f4ece0", "l") + Rc(6, 84, 88, 8, 4, "#d9c9a6", "l") + P("M18 16L38 16L18 40Z", "#fff", "l", ' opacity=".35" stroke="none"');
+    // Plain glass, no view: a window that showed a sunny sky contradicted questions about what was seen through it.
+    return SH(36, 94) + Rc(10, 8, 80, 82, 5, "#f4ece0", "l") + Rc(18, 16, 64, 66, 3, "#cfe6f6", "l") + Rc(47, 16, 6, 66, 0, "#f4ece0", "l") + Rc(18, 46, 64, 6, 0, "#f4ece0", "l") + Rc(6, 84, 88, 8, 4, "#d9c9a6", "l") + P("M18 16L38 16L18 40Z", "#fff", "l", ' opacity=".35" stroke="none"');
   };
   I.fan = function () {
     var s = SH(28) + Rc(44, 70, 12, 16, 3, "#8a95a8", "l") + E(50, 90, 26, 5, "#6a7488", "l") + Ci(50, 40, 34, "#e6edf6", "l", ' fill-opacity=".35"'), i;
@@ -689,8 +693,9 @@
       Ci(34, 56, 4, "#e8c84a", "r", ' stroke="none" opacity=".7"') + Ci(30, 72, 3, "#e8c84a", "r", ' stroke="none" opacity=".7"') + F(starD(82, 26, 8, 3.4, 5), YELLOW) + F(starD(70, 60, 5, 2.2, 5), YELLOW) + F(starD(90, 50, 4, 1.8, 5), "#fff1b0") + SHN(26, 40, 3, 9, 20, 0.5);
   };
   I.rainbow = function () {
-    var cs = [RED, ORANGE, YELLOW, GREEN, BLUE, "#8e44c8"], s = SH(40, 92, 3), i, r;
-    for (i = 0; i < 6; i++) { r = 44 - i * 6; s += '<path d="M' + (50 - r) + " 82A" + r + " " + r + " 0 0 1 " + (50 + r) + ' 82" fill="none" stroke="' + shade(cs[i], 0.68) + '" stroke-width="7.6"/><path d="M' + (50 - r) + " 82A" + r + " " + r + " 0 0 1 " + (50 + r) + ' 82" fill="none" stroke="' + cs[i] + '" stroke-width="5.4"/>'; }
+    // Seven bands, VIBGYOR from the outside in: the chapters teach seven colours, so six would contradict them.
+    var cs = [RED, ORANGE, YELLOW, GREEN, BLUE, "#3f51b5", "#8e44c8"], s = SH(40, 92, 3), i, r;
+    for (i = 0; i < 7; i++) { r = 44 - i * 5; s += '<path d="M' + (50 - r) + " 82A" + r + " " + r + " 0 0 1 " + (50 + r) + ' 82" fill="none" stroke="' + shade(cs[i], 0.68) + '" stroke-width="7.6"/><path d="M' + (50 - r) + " 82A" + r + " " + r + " 0 0 1 " + (50 + r) + ' 82" fill="none" stroke="' + cs[i] + '" stroke-width="5.4"/>'; }
     return s + P("M2 84C-2 74 12 70 18 76C22 66 40 68 40 80C44 84 40 92 34 92L10 92C4 92 2 88 2 84Z", "#f0f7ff", "l") + P("M60 84C60 74 76 68 82 76C88 70 100 74 98 84C100 90 96 92 90 92L68 92C62 92 58 88 60 84Z", "#f0f7ff", "l");
   };
   I.rain = function () {

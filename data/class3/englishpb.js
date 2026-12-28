@@ -1465,7 +1465,7 @@ StudyData.add(3, "englishpb", {
           "explain": "The classmate Anmol is late again."
         },
         {
-          "q": "At what time does the clock ring in the morning?",
+          "q": "At what time does the clock ring in the morning?", "noQPic": true,
           "options": [
             "5:00 a.m.",
             "7:30 a.m.",
@@ -1972,7 +1972,7 @@ StudyData.add(3, "englishpb", {
           "explain": "Shanu buys a paint brush and colours."
         },
         {
-          "q": "Which vegetable is spinach?",
+          "q": "Which vegetable is spinach?", "noQPic": true,
           "options": [
             "A red fruit",
             "A sweet",

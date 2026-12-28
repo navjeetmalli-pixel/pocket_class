@@ -1377,7 +1377,7 @@ StudyData.addPractice(2, "englishpb", {
         "level": 1
       },
       {
-        "q": "The mouse in the rhyme does not eat ____.",
+        "q": "The mouse in the rhyme does not eat ____.", "noQPic": true,
         "options": [
           "rice",
           "cheese",
