@@ -2449,8 +2449,8 @@ body[data-band="1-2"] .quiz-q, body[data-band="3-5"] .quiz-q { font-size: 22px; 
 .card { border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
 
 /* Less text for young learners: keep the question, the options and the main button */
-body[data-band="1-2"] :is(.kbd-tip, .guided .g-lead, .quiz-from),
-body[data-band="3-5"] :is(.kbd-tip, .guided .g-lead, .quiz-from) { display: none; }
+body[data-band="1-2"] :is(.kbd-tip, .guided .g-lead:not(.keep), .quiz-from),
+body[data-band="3-5"] :is(.kbd-tip, .guided .g-lead:not(.keep), .quiz-from) { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .option { transition: none; }

@@ -60,3 +60,39 @@ test("guided lesson: a Class 10 Maths chapter goes through every step to Done", 
   await page.goto(`/#/chapter/10/maths/${CH.id}/notes`);
   await expect(page.locator(".guided-card")).toContainText(/Done .* in practice/);
 });
+
+// The taste of the next chapter (the Hook step). It is a different chapter's question, so a Class 1 learner must
+// still be told what it is -- "less text for young learners" used to hide the only line that said so, leaving a
+// counting question stranded in a lesson about shapes, with no option that could be tapped.
+test("guided lesson: the taste of the next chapter is answerable and says where it comes from", async ({ page }) => {
+  await seed(page, { name: "Jaiveer", cls: 1 });
+  await page.goto("/#/chapter/1/maths/shapes-around-us/understand/lesson");
+  const stepLabel = page.locator(".guided .quiz-clock");
+
+  for (let i = 0; i < 120; i++) {
+    if ((await stepLabel.textContent().catch(() => "")) === "Next up") break;
+    const did = await advance(page);
+    expect(did, "the lesson should reach the taste of the next chapter").not.toBe("done");
+  }
+  await expect(stepLabel).toHaveText("Next up");
+
+  // Class 1 is in the "less text" band, but this line stays: it names the chapter and says the question is free.
+  const lead = page.locator(".guided .g-lead");
+  await expect(lead).toBeVisible();
+  await expect(lead).toContainText("Numbers 1 to 9");
+  await expect(lead).toContainText("not scored");
+
+  // The options can be tapped, like any other question.
+  const opts = page.locator(".guided .options .option");
+  await expect(opts).toHaveCount(4);
+  const mistakesBefore = await page.evaluate(() => JSON.stringify(Store.state.mistakes));
+  await opts.first().click();
+  await expect(page.locator(".guided .feedback")).toBeVisible();
+  await expect(page.locator(".guided .option.correct")).toHaveCount(1);
+
+  // It is not scored: right or wrong, the next chapter's question never reaches My mistakes.
+  expect(await page.evaluate(() => JSON.stringify(Store.state.mistakes))).toBe(mistakesBefore);
+
+  await page.locator('.guided [data-act="finish"]').click();
+  await expect(page.locator(".guided .result-msg")).toHaveText("Lesson complete");
+});

@@ -223,7 +223,7 @@ const Guided = (() => {
       const easyNext = hp.filter((q) => (q.level || 1) === 1);
       hook = hp.length ? rnd(easyNext.length ? easyNext : hp) : null;
     }
-    st.hook = hook;
+    st.hook = hook ? Loop.withOrder(hook) : null;
 
     st.gameType = chooseGame(c, subj, ch);
     st.interact = !!(sim || st.gameType);
@@ -772,13 +772,21 @@ const Guided = (() => {
   function hook() {
     const next = s.next;
     const h = s.hook;
-    if (!next) return `<p class="g-lead">${t("This is the last chapter of {subject} for Class {n}. Well done for getting here.", { subject: esc(s.subj.name), n: s.c })}</p>${nav("Finish", "finish")}`;
+    if (!next) return `<p class="g-lead keep">${t("This is the last chapter of {subject} for Class {n}. Well done for getting here.", { subject: esc(s.subj.name), n: s.c })}</p>${nav("Finish", "finish")}`;
+    // The taste is answerable like any other question, but it is never scored and never goes to My mistakes:
+    // the chapter it comes from has not been studied yet.
+    if (h && !Array.isArray(h.order)) Object.assign(h, Loop.withOrder(h)); // a lesson saved before the taste was answerable
+    const picked = !!h && h.picked !== null;
+    const ok = picked && h.picked === h.answer;
     return `
-      <p class="g-lead">${t("The next chapter is <strong>{title}</strong>. Here is a taste of it. Think about it; the answer is there when you want it.", { title: esc(next.title) })}</p>
+      <p class="g-lead keep">${t("A taste of the next chapter, <strong>{title}</strong>. Have a go - it is not scored.", { title: esc(next.title) })}</p>
       ${h
         ? `${picHTML(h)}<div class="quiz-q">${rich(h.q)}</div>
-           <ol class="g-choices">${h.options.map((o, k) => `<li><span class="letter">${"ABCD"[k]}</span>${rich(o)}</li>`).join("")}</ol>
-           <details class="reveal"><summary>${t("Show the answer")}</summary><div class="answer">${rich(h.options[h.answer])}</div><p class="small" style="margin-top:8px">${rich(h.explain)}</p></details>`
+           ${options(h, { locked: picked, reveal: picked })}
+           ${picked
+             ? `<div class="feedback ${ok ? "good" : "bad"}"><div class="h">${ok ? t("Correct! 🎉") : t("Not quite")}</div>
+                 ${ok ? "" : `<div>${t("Correct answer:")} <strong>${rich(h.options[h.answer])}</strong></div>`}<div>${rich(h.explain)}</div></div>`
+             : ""}`
         : `<p>${rich(next.summary)}</p>`}
       ${nav("Finish", "finish")}`;
   }
@@ -1108,6 +1116,11 @@ const Guided = (() => {
       it.picked = orig;
       Sound.answer(orig === it.answer);
       if (orig !== it.answer) s.retrieveWrong++; // the answer is logged once the learner says how sure they were (data-sure)
+    } else if (k === "hook") {
+      const h = s.hook;
+      if (!h || h.picked !== null) return;
+      h.picked = orig;
+      Sound.answer(orig === h.answer); // not logged: the next chapter's questions do not count towards mastery
     } else if (k === "master") {
       const m = s.master.items[s.master.i];
       if (!m || m.kind === "written" || m.item.picked !== null) return;
