@@ -202,6 +202,28 @@ globalThis.StudyData = (function () {
   const diagramsFor = (classNumber, subjectId, chapterId) =>
     (diagrams[classNumber] && diagrams[classNumber][subjectId] && diagrams[classNumber][subjectId][chapterId]) || [];
 
+  // Questions about those diagrams (js/diagramq.js): data/class{N}/diagram-questions/{subject}.js,
+  // { chapterId: [{ d: diagram title, at, as, hide, crop, read, q, options, answer, explain, level }] }. They join the chapter's
+  // practice bank as ordinary questions; `pic` is drawn when it is first read.
+  const diagramQuestionCatalog = { 6: ["science", "sciencepb"], 7: ["science", "sciencepb"], 8: ["science", "sciencepb"], 9: ["science", "sciencepb"], 10: ["science"] };
+  function addDiagramQuestions(classNumber, subjectId, data) {
+    if (typeof DiagramQ === "undefined") return; // an old cached page: without the drawing the questions make no sense
+    const bank = {};
+    for (const [chapterId, list] of Object.entries(data)) {
+      bank[chapterId] = { mcq: list.map(({ d, at, as, hide, crop, read, ...q }) => {
+        let pic;
+        return Object.defineProperty({ ...q, dia: d }, "pic", {
+          enumerable: true,
+          get() {
+            if (!pic) pic = DiagramQ.svg(diagramsFor(classNumber, subjectId, chapterId).find((x) => x.title === d), { at, as, hide, crop }, read ? [] : q.options) || "";
+            return pic;
+          },
+        });
+      }) };
+    }
+    addPractice(classNumber, subjectId, bank);
+  }
+
   // Learning objectives (data/class{N}/objectives.js, one small file per class, see CONTENT_GUIDE.md):
   // { subjectId: { chapterId: [{ id, text, topics, level, prereq?, mistakes? }] } }. A chapter without hand-written
   // objectives gets derived ones (js/objectives.js). objectivesCatalog lists the classes that have a file; it loads
@@ -274,7 +296,8 @@ globalThis.StudyData = (function () {
     return Object.entries(practiceCatalog[classNumber] || {})
       .filter(([id]) => want(id))
       .flatMap(([id, parts]) => Array.from({ length: parts }, (_, i) => `data/class${classNumber}/practice/${id}-${i + 1}.js`))
-      .concat((diagramCatalog[classNumber] || []).filter(want).map((id) => `data/class${classNumber}/diagrams/${id}.js`));
+      .concat((diagramCatalog[classNumber] || []).filter(want).map((id) => `data/class${classNumber}/diagrams/${id}.js`))
+      .concat((diagramQuestionCatalog[classNumber] || []).filter(want).map((id) => `data/class${classNumber}/diagram-questions/${id}.js`));
   };
 
   // Loads script files once. Resolves to true if all loaded, false if any failed (e.g. no connection);
@@ -342,7 +365,7 @@ globalThis.StudyData = (function () {
   };
 
   return {
-    subjects, classes, catalog, boards, boardCatalog, practiceCatalog, diagramCatalog, content, add, addIndex, addPractice, practiceFor, addDiagrams, diagramsFor, objectivesCatalog, addObjectives, objectivesFor, objectivesFile, hasObjectiveFile, loadObjectives, objectivesLoaded, addTimelines, timelinesFor, timelinesFile, addGlossary, loadGlossary, glossaryLoaded, glossaryFile, termIn, chapters, syllabus,
+    subjects, classes, catalog, boards, boardCatalog, practiceCatalog, diagramCatalog, content, add, addIndex, addPractice, practiceFor, addDiagrams, diagramsFor, addDiagramQuestions, diagramQuestionCatalog, objectivesCatalog, addObjectives, objectivesFor, objectivesFile, hasObjectiveFile, loadObjectives, objectivesLoaded, addTimelines, timelinesFor, timelinesFile, addGlossary, loadGlossary, glossaryLoaded, glossaryFile, termIn, chapters, syllabus,
     INTL, INTL_SUBJECTS, PATH_SUBJECTS, PATH_PREFIX, addPath, paths, path, pathFile, pathLoaded, loadPath, refActive, refFiles, filesLoaded, loadFiles,
     subject, subjectsFor, locked, files, indexFile, practiceFiles, load, loadSubjects, subjectsLoaded, hasFull, loadPractice, practiceLoaded, loadTimelines, timelinesLoaded, hasBoardContent,
     isLoaded: (c) => !!ready[`${board}:${c}`],

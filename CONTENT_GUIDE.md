@@ -227,6 +227,35 @@ Rules (the validator checks most of them):
   If you can't draw something correctly as a simple schematic, leave it out.
 - No `<script>`, event handlers, `<image>`, `<foreignObject>` or links. Keep each SVG under about 10 KB.
 
+## Diagram questions
+
+`data/class{N}/diagram-questions/{subject}.js` (Classes 6–10 Science; listed in `diagramQuestionCatalog` in `data/registry.js`).
+They reuse the chapter's own diagrams: one label becomes a letter, and the labels that give the answer away disappear
+(`js/diagramq.js`). They join the chapter's practice bank as ordinary questions, so no drawing goes into this file.
+
+```js
+StudyData.addDiagramQuestions(10, "science", {
+  "life-processes": [
+    {
+      d: "Human heart (schematic)",          // the diagram's exact title
+      at: ["Left", "ventricle"],             // the label to replace: a string, or a list when it is written on several lines
+      as: "P",                               // the letter shown there: P, Q, R, S, T ... never one the diagram already uses
+      hide: ["(to body)"],                   // optional: other labels that give the answer away
+      crop: [140, 120, 280, 240],            // optional [x, y, w, h]: show only this part of the diagram, larger
+      q: "Look at the diagram of the human heart. Which chamber is marked P?",
+      options: ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium"], answer: 0,
+      explain: "P opens into the aorta, so it is the left ventricle.",
+      level: 1,
+    },
+  ],
+});
+```
+
+- Labels that match an option are taken out by themselves. A question without `at`/`as` can ask about the whole diagram.
+- `read: true` keeps the options' labels on the drawing, for a question answered by reading it ("Which animal here eats the grass?").
+- Question texts must differ inside a chapter, so name the diagram and use a new letter for each part.
+- Check with `node scripts/audit-diagram-questions.js 10/science`.
+
 ## Practice by topic (data/paths)
 
 One file per subject: `data/paths/{subject}.js` where subject is `maths`, `science`, `english` or `punjabi`. Check with `node scripts/validate.js data/paths/maths.js`.

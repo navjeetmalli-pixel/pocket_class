@@ -400,27 +400,27 @@ StudyData.addDiagrams(7, "science", {
     <path id="c7d-si" d="M250 222 V245 H212 A13.5 13.5 0 0 0 212 272 H300 A13.5 13.5 0 0 1 300 299 H212 H182"/>
     <path id="c7d-li" d="M178 322 V215 H335 V322"/>
     <path id="c7d-re" d="M335 322 Q335 338 300 338 H268"/>
-    <path id="c7d-oe" d="M240 52 V118"/>
+    <path id="c7d-oe" d="M240 52 V126"/>
     <path id="c7d-co" d="M250 176 V222"/>
   </defs>
   <ellipse cx="240" cy="32" rx="36" ry="20" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.8"/>
   <path d="M222 36 Q240 46 258 36" fill="none" stroke="currentColor" stroke-width="1.5"/>
   <use href="#c7d-oe" stroke="currentColor" stroke-width="11" fill="none"/><use href="#c7d-oe" stroke="var(--dg-fill)" stroke-width="8" fill="none"/>
-  <ellipse cx="335" cy="140" rx="52" ry="26" transform="rotate(-10 335 140)" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.8"/>
-  <ellipse cx="297" cy="193" rx="30" ry="8" transform="rotate(-8 297 193)" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
-  <ellipse cx="240" cy="150" rx="46" ry="28" transform="rotate(20 240 150)" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.8"/>
+  <ellipse cx="166" cy="140" rx="52" ry="26" transform="rotate(8 166 140)" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.8"/>
+  <ellipse cx="312" cy="197" rx="30" ry="8" transform="rotate(-8 312 197)" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
+  <ellipse cx="272" cy="150" rx="46" ry="28" transform="rotate(20 272 150)" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.8"/>
   <use href="#c7d-li" stroke="currentColor" stroke-width="14" fill="none"/><use href="#c7d-li" stroke="var(--dg-fill)" stroke-width="11" fill="none"/>
   <use href="#c7d-re" stroke="currentColor" stroke-width="12" fill="none"/><use href="#c7d-re" stroke="var(--dg-fill)" stroke-width="9" fill="none"/>
   <use href="#c7d-co" stroke="currentColor" stroke-width="11" fill="none"/><use href="#c7d-co" stroke="var(--dg-fill)" stroke-width="8" fill="none"/>
   <use href="#c7d-si" stroke="currentColor" stroke-width="12" fill="none"/><use href="#c7d-si" stroke="var(--dg-fill)" stroke-width="9" fill="none"/>
   <circle cx="262" cy="338" r="5" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
   <g stroke="currentColor" stroke-width="1" fill="none">
-    <line x1="164" y1="32" x2="204" y2="32"/><line x1="164" y1="85" x2="231" y2="85"/><line x1="164" y1="150" x2="198" y2="150"/><line x1="164" y1="258" x2="172" y2="258"/>
-    <line x1="396" y1="136" x2="410" y2="136"/><line x1="334" y1="190" x2="380" y2="190"/><line x1="312" y1="272" x2="380" y2="272"/><line x1="342" y1="328" x2="380" y2="328"/>
+    <line x1="164" y1="32" x2="204" y2="32"/><line x1="164" y1="85" x2="231" y2="85"/><line x1="104" y1="140" x2="114" y2="140"/><line x1="164" y1="258" x2="172" y2="258"/>
+    <line x1="318" y1="154" x2="380" y2="154"/><line x1="342" y1="193" x2="380" y2="193"/><line x1="312" y1="272" x2="380" y2="272"/><line x1="342" y1="328" x2="380" y2="328"/>
   </g>
   <g>
-    <text x="160" y="36" text-anchor="end">Mouth</text><text x="160" y="89" text-anchor="end">Food pipe</text><text x="160" y="154" text-anchor="end">Stomach</text><text x="160" y="262" text-anchor="end">Large intestine</text>
-    <text x="414" y="140">Liver</text><text x="384" y="194">Pancreas</text><text x="384" y="276">Small intestine</text><text x="384" y="332">Rectum</text>
+    <text x="160" y="36" text-anchor="end">Mouth</text><text x="160" y="89" text-anchor="end">Food pipe</text><text x="384" y="158">Stomach</text><text x="160" y="262" text-anchor="end">Large intestine</text>
+    <text x="100" y="144" text-anchor="end">Liver</text><text x="384" y="197">Pancreas</text><text x="384" y="276">Small intestine</text><text x="384" y="332">Rectum</text>
     <text x="262" y="360" text-anchor="middle">Anus</text>
   </g>
 </svg>`,

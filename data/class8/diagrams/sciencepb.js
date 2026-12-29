@@ -380,23 +380,25 @@ StudyData.addDiagrams(8, "sciencepb", {
     {
       title: "Electrolysis of water",
       caption: "Current through **acidified water** splits it into gases. **Hydrogen** collects at the **cathode (−)** and **oxygen** at the **anode (+)**; the volume of hydrogen is **twice** that of oxygen.",
-      svg: `<svg viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+  <g transform="translate(0 -74)">
   <rect x="150" y="185" width="260" height="105" fill="var(--dg-fill)" opacity="0.7"/>
   <path d="M150 120 V290 H410 V120" fill="none" stroke="currentColor" stroke-width="2"/>
   <rect x="295" y="140" width="60" height="45" fill="var(--dg-fill)" opacity="0.7"/>
   <path d="M205 215 V100 H265 V215 M295 215 V100 H355 V215" fill="none" stroke="currentColor" stroke-width="1.8"/>
-  <g stroke="currentColor" stroke-width="4"><line x1="235" y1="44" x2="235" y2="262"/><line x1="325" y1="44" x2="325" y2="262"/></g>
-  <path d="M235 44 V28 H270 M325 44 V28 H294" fill="none" stroke="currentColor" stroke-width="1.8"/>
-  <line x1="270" y1="16" x2="270" y2="40" stroke="currentColor" stroke-width="5"/>
-  <line x1="294" y1="8" x2="294" y2="48" stroke="currentColor" stroke-width="2.4"/>
-  <text x="282" y="64" text-anchor="middle" font-size="12" fill="var(--dg-muted)">Battery</text>
-  <text x="258" y="22" text-anchor="end" font-size="12">−</text><text x="304" y="22" font-size="12">+</text>
+  <g stroke="currentColor" stroke-width="4"><line x1="235" y1="160" x2="235" y2="290"/><line x1="325" y1="160" x2="325" y2="290"/></g>
+  <path d="M235 290 V332 H268 M325 290 V332 H292" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="270" y1="322" x2="270" y2="342" stroke="currentColor" stroke-width="5"/>
+  <line x1="292" y1="314" x2="292" y2="350" stroke="currentColor" stroke-width="2.4"/>
+  <text x="281" y="368" text-anchor="middle" font-size="12" fill="var(--dg-muted)">Battery</text>
+  <text x="262" y="322" text-anchor="end" font-size="12">−</text><text x="299" y="322" font-size="12">+</text>
   <text x="219" y="150" text-anchor="middle" fill="var(--dg-accent)" font-weight="bold">H₂</text>
   <text x="309" y="128" text-anchor="middle" fill="var(--dg-accent)" font-weight="bold">O₂</text>
-  <g stroke="currentColor" stroke-width="1"><line x1="150" y1="54" x2="232" y2="74"/><line x1="410" y1="54" x2="328" y2="74"/><line x1="205" y1="130" x2="150" y2="100"/><line x1="355" y1="130" x2="410" y2="100"/></g>
-  <text x="146" y="56" text-anchor="end">Cathode (−)</text><text x="414" y="56">Anode (+)</text>
+  <g stroke="currentColor" stroke-width="1"><line x1="140" y1="250" x2="232" y2="250"/><line x1="420" y1="250" x2="328" y2="250"/><line x1="205" y1="130" x2="150" y2="100"/><line x1="355" y1="130" x2="410" y2="100"/></g>
+  <text x="136" y="254" text-anchor="end">Cathode (−)</text><text x="424" y="254">Anode (+)</text>
   <text x="146" y="98" text-anchor="end">Hydrogen: 2 volumes</text><text x="414" y="98">Oxygen: 1 volume</text>
   <text x="280" y="276" text-anchor="middle" font-size="12">Acidified water</text>
+  </g>
 </svg>`,
     },
     {

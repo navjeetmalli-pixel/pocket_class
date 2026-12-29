@@ -41,7 +41,7 @@ StudyData.addDiagrams(8, "science", {
   <g fill="none" stroke="currentColor" stroke-width="1.8">
     <path d="M70 60 H200 M260 60 H490 V190 H355"/>
     <path d="M70 60 V108 M70 124 V190 H205"/>
-    <path d="M200 60 L252 40"/>
+    <path d="M200 60 H260"/>
     <path d="M222 190 q7.5 -26 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"/>
   </g>
   <circle cx="200" cy="60" r="3" fill="currentColor"/><circle cx="260" cy="60" r="3" fill="currentColor"/>
@@ -49,7 +49,7 @@ StudyData.addDiagrams(8, "science", {
   <line x1="62" y1="124" x2="78" y2="124" stroke="currentColor" stroke-width="4"/>
   <text x="95" y="107">+</text><text x="95" y="130">−</text>
   <text x="40" y="150" text-anchor="middle">Cell</text>
-  <text x="230" y="28" text-anchor="middle">Switch</text>
+  <text x="230" y="28" text-anchor="middle">Switch (closed)</text>
   <g stroke="currentColor" stroke-width="1.8"><line x1="250" y1="212" x2="250" y2="236"/><line x1="280" y1="212" x2="280" y2="240"/><line x1="310" y1="212" x2="310" y2="234"/></g>
   <g fill="currentColor"><circle cx="250" cy="238" r="3"/><circle cx="280" cy="242" r="3"/><circle cx="310" cy="236" r="3"/></g>
   <text x="280" y="262" text-anchor="middle" fill="var(--dg-muted)">Iron pins attracted</text>
@@ -62,32 +62,31 @@ StudyData.addDiagrams(8, "science", {
     {
       title: "Electric bell",
       caption: "Pressing the switch sends current through the **electromagnet**, which attracts the **iron armature** so the **hammer strikes the gong**. The movement breaks contact, the magnet switches off, the armature springs back and the cycle repeats, so the bell keeps ringing.",
-      svg: `<svg viewBox="0 0 560 290" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
-  <rect x="213" y="104" width="72" height="12" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
-  <rect x="297" y="88" width="14" height="44" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
+      svg: `<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+  <rect x="322" y="104" width="72" height="12" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
   <g fill="none" stroke="currentColor" stroke-width="1.8">
-    <path d="M215 110 q7.5 -22 15 0 t15 0 t15 0 t15 0"/>
-    <path d="M213 110 H190 V240 H235 M245 240 H300 M340 240 H420 V170 H376"/>
-    <path d="M285 110 H282 V45 H304"/>
-    <path d="M304 45 V170 H312"/>
-    <path d="M304 70 H453"/>
-    <path d="M300 240 L336 222"/>
-    <path d="M452 38 Q494 70 452 102" stroke-width="3"/>
+    <path d="M300 40 V206"/>
+    <path d="M328 110 q7.5 -22 15 0 t15 0 t15 0 t15 0"/>
+    <path d="M328 110 V60 H300"/>
+    <path d="M236 158 H150 V262 H215 M225 262 H320 M360 262 H430 V110 H388"/>
+    <path d="M320 262 L356 244"/>
+    <path d="M338 180 Q310 212 338 244" stroke-width="3"/>
   </g>
-  <line x1="312" y1="170" x2="376" y2="170" stroke="currentColor" stroke-width="3"/>
-  <circle cx="458" cy="70" r="6" fill="currentColor"/>
-  <circle cx="300" cy="240" r="3" fill="currentColor"/><circle cx="340" cy="240" r="3" fill="currentColor"/>
-  <line x1="235" y1="228" x2="235" y2="252" stroke="currentColor" stroke-width="2"/>
-  <line x1="245" y1="234" x2="245" y2="246" stroke="currentColor" stroke-width="4"/>
-  <path d="M296 40 H312 M298 34 L304 40 M304 34 L310 40" stroke="currentColor" fill="none"/>
-  <text x="240" y="272" text-anchor="middle">Battery</text>
-  <text x="330" y="262" text-anchor="middle">Switch</text>
-  <text x="240" y="146" text-anchor="middle">Electromagnet</text>
-  <text x="326" y="112">Iron armature</text>
-  <text x="372" y="60" text-anchor="middle">Hammer</text>
-  <text x="482" y="74">Gong</text>
-  <text x="345" y="194" text-anchor="middle">Contact screw</text>
-  <text x="304" y="26" text-anchor="middle">Fixed end</text>
+  <rect x="293" y="88" width="14" height="44" fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="236" y1="158" x2="299" y2="158" stroke="currentColor" stroke-width="3"/>
+  <circle cx="300" cy="212" r="7" fill="currentColor"/>
+  <circle cx="320" cy="262" r="3" fill="currentColor"/><circle cx="360" cy="262" r="3" fill="currentColor"/>
+  <line x1="215" y1="250" x2="215" y2="274" stroke="currentColor" stroke-width="2"/>
+  <line x1="225" y1="256" x2="225" y2="268" stroke="currentColor" stroke-width="4"/>
+  <path d="M288 40 H312 M290 40 L296 33 M298 40 L304 33 M306 40 L312 33" stroke="currentColor" fill="none"/>
+  <text x="220" y="292" text-anchor="middle">Battery</text>
+  <text x="340" y="284" text-anchor="middle">Switch</text>
+  <text x="366" y="144" text-anchor="middle">Electromagnet</text>
+  <text x="284" y="114" text-anchor="end">Iron armature</text>
+  <text x="284" y="217" text-anchor="end">Hammer</text>
+  <text x="346" y="217">Gong</text>
+  <text x="230" y="180" text-anchor="middle">Contact screw</text>
+  <text x="300" y="24" text-anchor="middle">Fixed end</text>
 </svg>`,
     },
   ],
@@ -165,7 +164,7 @@ StudyData.addDiagrams(8, "science", {
   <defs><marker id="ar-c6-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker></defs>
   <g transform="translate(-30 0)">
   <ellipse cx="280" cy="150" rx="180" ry="128" fill="var(--dg-fill)" opacity="0.6"/>
-  <g fill="none" stroke="var(--dg-accent)" stroke-width="2.4">
+  <g fill="none" stroke="var(--dg-accent)" stroke-width="2.4" transform="translate(560 0) scale(-1 1)">
   <path d="M448.8 150.0 L445.8 161.2 L441.5 172.1 L435.7 182.4 L428.5 192.2 L420.2 201.4 L410.8 209.8 L400.4 217.4 L389.1 224.1 L377.1 230.0 L364.5 235.0 L351.5 239.0 L338.2 242.0 L324.7 244.1 L311.2 245.2 L297.8 245.4 L284.7 244.6 L271.9 243.0 L259.6 240.5 L247.9 237.3 L236.9 233.3 L226.7 228.7 L217.3 223.4 L208.9 217.6 L201.4 211.4 L195.0 204.8 L189.6 197.9 L185.3 190.8 L182.1 183.6 L180.0 176.3 L178.9 169.1 L178.9 161.9 L179.9 154.9 L181.8 148.2 L184.6 141.8 L188.3 135.7 L192.7 130.0 L197.8 124.8 L203.4 120.1 L209.6 116.0 L216.2 112.3 L223.1 109.3 L230.3 106.8 L237.6 104.9 L244.9 103.6 L252.2 102.8 L259.4 102.6 L266.4 102.9 L273.1 103.7 L279.4 105.0 L285.4 106.6 L290.9 108.7 L295.9 111.0 L300.3 113.7 L304.2 116.6 L307.5 119.6 L310.2 122.8 L312.3 126.1 L313.8 129.3 L314.7 132.6 L315.1 135.8" marker-end="url(#ar-c6-2)"/>
 <path d="M195.6 252.8 L183.2 245.5 L172.1 237.4 L162.2 228.6 L153.8 219.4 L146.7 209.8 L141.1 199.8 L136.9 189.7 L134.2 179.4 L133.0 169.2 L133.2 159.0 L134.8 149.1 L137.7 139.5 L141.9 130.2 L147.2 121.4 L153.7 113.2 L161.2 105.5 L169.6 98.6 L178.8 92.3 L188.6 86.8 L199.0 82.1 L209.8 78.2 L221.0 75.1 L232.3 72.8 L243.7 71.4 L255.0 70.8 L266.2 71.0 L277.1 71.9 L287.6 73.6 L297.6 75.9 L307.1 78.9 L315.9 82.4 L324.0 86.5 L331.3 91.1 L337.8 96.0 L343.5 101.3 L348.2 106.8 L352.1 112.5 L355.0 118.3 L357.1 124.1 L358.2 130.0 L358.5 135.7 L358.0 141.3 L356.7 146.7 L354.7 151.8 L351.9 156.7 L348.6 161.1 L344.8 165.2 L340.4 168.9 L335.7 172.2 L330.7 175.0 L325.4 177.3 L320.0 179.2 L314.5 180.5 L309.0 181.5 L303.6 182.0 L298.4 182.0 L293.3 181.7 L288.5 180.9 L284.1 179.9 L280.0 178.5" marker-end="url(#ar-c6-2)"/>
 <path d="M195.6 47.2 L210.9 43.3 L226.5 40.6 L242.1 38.9 L257.7 38.4 L273.1 38.9 L288.2 40.4 L302.7 43.0 L316.7 46.5 L329.9 50.8 L342.3 56.0 L353.7 61.9 L364.1 68.5 L373.4 75.7 L381.5 83.4 L388.4 91.4 L394.1 99.8 L398.5 108.4 L401.6 117.1 L403.5 125.9 L404.1 134.6 L403.5 143.2 L401.7 151.5 L398.8 159.5 L394.9 167.2 L390.0 174.4 L384.2 181.1 L377.6 187.3 L370.3 192.9 L362.4 197.8 L354.0 202.1 L345.2 205.7 L336.1 208.5 L326.9 210.7 L317.5 212.2 L308.2 213.0 L299.1 213.2 L290.2 212.7 L281.5 211.6 L273.3 209.9 L265.5 207.7 L258.3 205.0 L251.7 201.9 L245.7 198.4 L240.4 194.6 L235.8 190.5 L232.0 186.2 L228.9 181.8 L226.5 177.4 L224.8 172.9 L223.9 168.4 L223.7 164.0 L224.1 159.8 L225.1 155.8 L226.7 152.0 L228.9 148.4 L231.4 145.2 L234.4 142.3 L237.7 139.7 L241.2 137.6 L244.9 135.8" marker-end="url(#ar-c6-2)"/>
@@ -394,7 +393,7 @@ StudyData.addDiagrams(8, "science", {
     <line x1="130" y1="80" x2="190" y2="98" marker-end="url(#ar-c10-2)"/><line x1="130" y1="140" x2="190" y2="122" marker-end="url(#ar-c10-2)"/>
     <line x1="190" y1="98" x2="230" y2="110"/><line x1="190" y1="122" x2="230" y2="110"/>
     <line x1="230" y1="110" x2="260" y2="119"/><line x1="230" y1="110" x2="260" y2="101"/>
-    <line x1="140" y1="110" x2="200" y2="110" marker-end="url(#ar-c10-2)" stroke-width="0"/>
+    <line x1="130" y1="110" x2="190" y2="110" marker-end="url(#ar-c10-2)"/><line x1="190" y1="110" x2="260" y2="110"/>
     <line x1="300" y1="80" x2="410" y2="80"/><line x1="300" y1="140" x2="410" y2="140"/><line x1="300" y1="110" x2="410" y2="110"/>
     <line x1="410" y1="80" x2="520" y2="47" marker-end="url(#ar-c10-2)"/><line x1="410" y1="140" x2="520" y2="173" marker-end="url(#ar-c10-2)"/>
     <line x1="410" y1="110" x2="520" y2="110" marker-end="url(#ar-c10-2)"/>

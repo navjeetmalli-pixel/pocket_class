@@ -28,6 +28,7 @@ const stub = {
   addIndex() {},
   addPractice: (cls, subject, data) => practice.push({ cls, subject, data }),
   addDiagrams: (cls, subject, data) => diagrams.push({ cls, subject, data }),
+  addDiagramQuestions: (cls, subject, data) => practice.push({ cls, subject, data: Object.fromEntries(Object.entries(data).map(([id, mcq]) => [id, { mcq, written: [] }])) }),
   addTimelines: (list) => timelines.push(...list),
   addObjectives() {},
   addPath: (subject, data) => (paths[subject] = data),

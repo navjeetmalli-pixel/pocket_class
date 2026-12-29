@@ -41,8 +41,8 @@ StudyData.addDiagrams(10, "science", {
   <path d="M90 190 Q80 170 90 160 Q96 172 104 162 Q112 178 90 190Z" fill="var(--dg-accent)" opacity="0.5"/>
   <rect x="82" y="190" width="16" height="45" fill="none" stroke="currentColor"/>
   <line x1="60" y1="235" x2="120" y2="235" stroke="currentColor" stroke-width="2"/>
-  <g stroke="var(--dg-accent)" stroke-width="1.5" fill="none"><path d="M140 100 Q135 85 145 75" marker-end="url(#ar-c1-2)"/></g>
-  <text x="150" y="70" fill="var(--dg-accent)">NO₂ + O₂ gases</text>
+  <g stroke="var(--dg-accent)" stroke-width="1.5" fill="none"><path d="M214 154 H272" marker-end="url(#ar-c1-2)"/></g>
+  <text x="210" y="145" fill="var(--dg-accent)">NO₂ + O₂ gases</text>
   <text x="50" y="92">Boiling tube</text>
   <text x="95" y="127" text-anchor="middle" fill="var(--dg-muted)">Lead nitrate</text>
   <text x="212" y="102">Cork</text>
@@ -93,7 +93,7 @@ StudyData.addDiagrams(10, "science", {
   <g stroke="currentColor" stroke-width="5"><line x1="190" y1="130" x2="190" y2="240"/><line x1="380" y1="130" x2="380" y2="240"/></g>
   <g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M190 130 V60 H220"/><path d="M260 60 H300"/><path d="M310 60 H380 V130"/></g>
   <circle cx="240" cy="60" r="20" fill="none" stroke="currentColor" stroke-width="1.8"/>
-  <path d="M228 68 Q234 48 240 60 Q246 72 252 52" fill="none" stroke="currentColor"/>
+  <path d="M226 46 L254 74 M254 46 L226 74" fill="none" stroke="currentColor"/>
   <g stroke="var(--dg-accent)" stroke-width="1.6"><line x1="240" y1="30" x2="240" y2="20"/><line x1="262" y1="38" x2="270" y2="30"/><line x1="218" y1="38" x2="210" y2="30"/></g>
   <g stroke="currentColor" stroke-width="2"><line x1="300" y1="46" x2="300" y2="74"/><line x1="310" y1="52" x2="310" y2="68"/></g>
   <text x="240" y="108" text-anchor="middle">Bulb</text>
@@ -157,7 +157,7 @@ StudyData.addDiagrams(10, "science", {
       svg: `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <text x="100" y="105" text-anchor="middle" font-size="15">C</text><text x="100" y="45" text-anchor="middle" font-size="15">H</text><circle cx="105" cy="70" r="2.8" fill="currentColor"/><path d="M92 67l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="100" y="165" text-anchor="middle" font-size="15">H</text><circle cx="95" cy="130" r="2.8" fill="currentColor"/><path d="M102 127l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="40" y="105" text-anchor="middle" font-size="15">H</text><circle cx="70" cy="95" r="2.8" fill="currentColor"/><path d="M67 102l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="160" y="105" text-anchor="middle" font-size="15">H</text><circle cx="130" cy="105" r="2.8" fill="currentColor"/><path d="M127 92l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/>
   <text x="100" y="195" text-anchor="middle">Methane, CH₄</text><text x="100" y="212" text-anchor="middle" fill="var(--dg-muted)">4 single bonds</text>
-  <text x="340" y="105" text-anchor="middle" font-size="15">C</text><text x="430" y="105" text-anchor="middle" font-size="15">C</text><circle cx="376" cy="94" r="2.8" fill="currentColor"/><path d="M373 102l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><circle cx="394" cy="94" r="2.8" fill="currentColor"/><path d="M391 102l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="285" y="55" text-anchor="middle" font-size="15">H</text><circle cx="315.9" cy="71.3" r="2.8" fill="currentColor"/><path d="M306.1 75.7l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="285" y="155" text-anchor="middle" font-size="15">H</text><circle cx="309.1" cy="121.3" r="2.8" fill="currentColor"/><path d="M312.9 125.7l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="485" y="55" text-anchor="middle" font-size="15">H</text><circle cx="460.9" cy="78.7" r="2.8" fill="currentColor"/><path d="M451.1 68.3l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="485" y="155" text-anchor="middle" font-size="15">H</text><circle cx="454.1" cy="128.7" r="2.8" fill="currentColor"/><path d="M457.9 118.3l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/>
+  <text x="340" y="105" text-anchor="middle" font-size="15">C</text><text x="430" y="105" text-anchor="middle" font-size="15">C</text><circle cx="376" cy="94" r="2.8" fill="currentColor"/><circle cx="376" cy="105" r="2.8" fill="currentColor"/><circle cx="394" cy="94" r="2.8" fill="currentColor"/><circle cx="394" cy="105" r="2.8" fill="currentColor"/><text x="285" y="55" text-anchor="middle" font-size="15">H</text><circle cx="315.9" cy="71.3" r="2.8" fill="currentColor"/><path d="M306.1 75.7l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="285" y="155" text-anchor="middle" font-size="15">H</text><circle cx="309.1" cy="121.3" r="2.8" fill="currentColor"/><path d="M312.9 125.7l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="485" y="55" text-anchor="middle" font-size="15">H</text><circle cx="460.9" cy="78.7" r="2.8" fill="currentColor"/><path d="M451.1 68.3l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="485" y="155" text-anchor="middle" font-size="15">H</text><circle cx="454.1" cy="128.7" r="2.8" fill="currentColor"/><path d="M457.9 118.3l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/>
   <text x="385" y="195" text-anchor="middle">Ethene, C₂H₄</text><text x="385" y="212" text-anchor="middle" fill="var(--dg-muted)">1 double bond between the carbons</text>
   <g font-size="12" fill="var(--dg-muted)"><circle cx="180" cy="16" r="2.8" fill="currentColor"/><text x="188" y="20">electron of C</text><path d="M177 28l6 6m0-6l-6 6" stroke="var(--dg-accent)" stroke-width="1.5"/><text x="188" y="36">electron of H</text></g>
 </svg>`,
@@ -185,26 +185,26 @@ StudyData.addDiagrams(10, "science", {
       svg: `<svg viewBox="0 0 560 370" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-c5-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker></defs>
   <g fill="var(--dg-fill)" stroke="currentColor" stroke-width="1.8">
-    <rect x="150" y="130" width="120" height="80" rx="18"/><rect x="160" y="215" width="110" height="115" rx="24"/>
-    <rect x="300" y="130" width="80" height="80" rx="18"/><rect x="290" y="215" width="120" height="125" rx="26"/>
+    <rect x="130" y="130" width="96" height="80" rx="18"/><rect x="160" y="215" width="110" height="115" rx="24"/>
+    <rect x="294" y="130" width="74" height="80" rx="18"/><rect x="290" y="215" width="120" height="125" rx="26"/>
   </g>
   <rect x="270" y="215" width="20" height="115" fill="var(--dg-muted)" opacity="0.35"/>
   <g fill="none" stroke="currentColor" stroke-width="1.8">
-    <path d="M175 130 V50 M205 130 V50"/><path d="M277 215 V105 M293 215 V105"/>
-    <path d="M345 130 V55 M367 130 V55"/><path d="M388 215 V95 M408 215 V95"/>
+    <path d="M163 130 V50 M193 130 V50"/><path d="M233 215 V105 M249 215 V105"/>
+    <path d="M320 130 V55 M342 130 V55"/><path d="M375 215 V95 M393 216 V95"/>
   </g>
   <g stroke="var(--dg-accent)" stroke-width="2" fill="none">
-    <line x1="190" y1="62" x2="190" y2="108" marker-end="url(#ar-c5-1)"/>
-    <line x1="285" y1="190" x2="285" y2="114" marker-end="url(#ar-c5-1)"/>
-    <line x1="356" y1="62" x2="356" y2="108" marker-end="url(#ar-c5-1)"/>
-    <line x1="398" y1="190" x2="398" y2="104" marker-end="url(#ar-c5-1)"/>
+    <line x1="178" y1="62" x2="178" y2="108" marker-end="url(#ar-c5-1)"/>
+    <line x1="241" y1="190" x2="241" y2="114" marker-end="url(#ar-c5-1)"/>
+    <line x1="331" y1="62" x2="331" y2="108" marker-end="url(#ar-c5-1)"/>
+    <line x1="384" y1="190" x2="384" y2="104" marker-end="url(#ar-c5-1)"/>
   </g>
-  <g text-anchor="middle"><text x="210" y="175">Right atrium</text><text x="215" y="278">Right</text><text x="215" y="294">ventricle</text><text x="340" y="175">Left atrium</text><text x="350" y="283">Left</text><text x="350" y="299">ventricle</text></g>
-  <text x="168" y="72" text-anchor="end">Vena cava</text><text x="168" y="88" text-anchor="end" fill="var(--dg-muted)">(from body)</text>
-  <text x="285" y="80" text-anchor="middle">Pulmonary artery</text><text x="285" y="96" text-anchor="middle" fill="var(--dg-muted)">(to lungs)</text>
-  <text x="356" y="22" text-anchor="middle">Pulmonary vein</text><text x="356" y="38" text-anchor="middle" fill="var(--dg-muted)">(from lungs)</text>
-  <text x="418" y="80">Aorta</text><text x="418" y="96" fill="var(--dg-muted)">(to body)</text>
-  <line x1="145" y1="213" x2="156" y2="213" stroke="var(--dg-muted)"/><text x="141" y="217" text-anchor="end">Valve</text>
+  <g text-anchor="middle"><text x="178" y="175">Right atrium</text><text x="215" y="278">Right</text><text x="215" y="294">ventricle</text><text x="331" y="175">Left atrium</text><text x="350" y="283">Left</text><text x="350" y="299">ventricle</text></g>
+  <text x="156" y="72" text-anchor="end">Vena cava</text><text x="156" y="88" text-anchor="end" fill="var(--dg-muted)">(from body)</text>
+  <text x="256" y="80" text-anchor="middle">Pulmonary artery</text><text x="256" y="96" text-anchor="middle" fill="var(--dg-muted)">(to lungs)</text>
+  <text x="331" y="22" text-anchor="middle">Pulmonary vein</text><text x="331" y="38" text-anchor="middle" fill="var(--dg-muted)">(from lungs)</text>
+  <text x="403" y="80">Aorta</text><text x="403" y="96" fill="var(--dg-muted)">(to body)</text>
+  <line x1="122" y1="213" x2="178" y2="213" stroke="var(--dg-muted)"/><text x="118" y="217" text-anchor="end">Valve</text>
   <line x1="280" y1="342" x2="280" y2="322" stroke="var(--dg-muted)"/><text x="280" y="358" text-anchor="middle">Septum</text>
 </svg>`,
     },
@@ -574,7 +574,7 @@ StudyData.addDiagrams(10, "science", {
     <path d="M80 60 H125 M170 60 H274 M306 60 H480 V105 M480 175 V220 H370 M250 220 H80 V148 M80 112 V60"/>
     <path d="M250 220 L262 220 L270 210 L286 230 L302 210 L318 230 L334 210 L350 230 L358 220 L370 220"/>
     <path d="M250 220 V280 H294 M326 280 H370 V220"/>
-    <path d="M125 60 L165 36"/>
+    <path d="M125 60 H170"/>
     <rect x="468" y="105" width="24" height="70"/>
     <path d="M434 140 H468"/>
   </g>
@@ -614,7 +614,7 @@ StudyData.addDiagrams(10, "science", {
   <defs><marker id="ar-el3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ra-el3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker></defs>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M40 60 H70 M70 60 L78 60 L80.4 52 L85.2 68 L90 52 L94.8 68 L99.6 52 L102 60 L110 60 H130 M130 60 L138 60 L140.4 52 L145.2 68 L150 52 L154.8 68 L159.6 52 L162 60 L170 60 H190 M190 60 L198 60 L200.4 52 L205.2 68 L210 52 L214.8 68 L219.6 52 L222 60 L230 60 H250 V200 H40 V140 M40 120 V60"/>
-    <path d="M300 60 H330 H530 V200 H300 V140 M300 120 V60"/>
+    <path d="M300 120 V60 H510 M510 200 H300 V141"/>
     <path d="M370 60 V80 L370 88 L378 95.4 L362 110.2 L378 125 L362 139.8 L378 154.6 L370 162 L370 170 V200"/>
     <path d="M440 60 V80 L440 88 L448 95.4 L432 110.2 L448 125 L432 139.8 L448 154.6 L440 162 L440 170 V200"/>
     <path d="M510 60 V80 L510 88 L518 95.4 L502 110.2 L518 125 L502 139.8 L518 154.6 L510 162 L510 170 V200"/>
@@ -624,7 +624,7 @@ StudyData.addDiagrams(10, "science", {
   <text x="90" y="44" text-anchor="middle" >R₁</text><text x="150" y="44" text-anchor="middle" >R₂</text><text x="210" y="44" text-anchor="middle" >R₃</text>
   <text x="356" y="128" text-anchor="end" >R₁</text><text x="426" y="128" text-anchor="end" >R₂</text><text x="496" y="128" text-anchor="end" >R₃</text>
   <text x="145" y="235" text-anchor="middle" >Resistors in series</text><text x="415" y="235" text-anchor="middle" >Resistors in parallel</text>
-  <text x="25" y="134" text-anchor="end" >+</text><text x="284" y="134" text-anchor="end" >+</text>
+  <text x="28" y="119" text-anchor="end" >+</text><text x="288" y="119" text-anchor="end" >+</text>
 </svg>`,
     },
   ],

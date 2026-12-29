@@ -711,7 +711,7 @@ for (const file of pathFiles) {
         continue;
       }
       vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
-      for (const pf of D.practiceFiles(r.cls, [r.subject]).filter((x) => !/diagrams/.test(x))) {
+      for (const pf of D.practiceFiles(r.cls, [r.subject]).filter((x) => !/diagram/.test(x))) {
         const pfile = path.join(root, pf);
         if (fs.existsSync(pfile)) vm.runInContext(fs.readFileSync(pfile, "utf8"), ctx, { filename: pfile });
       }
@@ -1004,6 +1004,8 @@ if (process.argv.length <= 2) {
   genProblems = require("./check-gen.js").problems;
   console.log("\nMaths games:");
   genProblems += require("./check-games.js").problems;
+
+  genProblems += require("./audit-diagram-questions.js").problems;
   console.log("\nVirtual labs:");
   genProblems += require("./check-labs.js").problems;
   console.log("\nLearning evidence from games and labs:");

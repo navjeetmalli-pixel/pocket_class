@@ -13,7 +13,7 @@ const picsOn = () => typeof PicDict !== "undefined" && !!document.body && (docum
 // Picture for a question. A made-up question carries its own svg (it.pic, already labelled); otherwise the picture dictionary
 // may give one (a shape named in the question, or the one thing it talks about), never one that is among the options.
 const picHTML = (it) => {
-  if (it && typeof it.pic === "string" && it.pic) return `<div class="q-pic">${it.pic}</div>`;
+  if (it && typeof it.pic === "string" && it.pic) return `<div class="q-pic${it.pic.startsWith('<svg class="dia-svg"') ? " q-dia diagram-art" : ""}">${it.pic}</div>`;
   if (!it || !picsOn()) return "";
   const p = PicDict.forQuestion(it);
   return p ? `<div class="q-pic q-pic-word">${p.svg}</div>` : "";
