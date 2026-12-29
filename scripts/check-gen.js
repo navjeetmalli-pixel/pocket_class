@@ -4,6 +4,7 @@
 //      answer), no NaN / undefined / Infinity / exponent notation ("e-7") in any text, at least one step;
 //   2. every chapter id in Gen.MAP exists in that class's subject file under data/;
 //   3. the science / physics / chemistry / accountancy / economics numericals (js/gen-sci.js) are recomputed independently (scripts/audit-sci.js).
+//   4. the drawn maths questions (js/gen-figs.js) are re-measured from the svg itself (scripts/audit-figs.js).
 // Usage: node scripts/check-gen.js   (exit code 1 on any problem; also run by node scripts/validate.js)
 
 const fs = require("fs");
@@ -20,6 +21,7 @@ if (hasPics) vm.runInContext(fs.readFileSync(picsFile, "utf8") + "\n;globalThis.
 const Gen = vm.runInContext(fs.readFileSync(path.join(root, "js", "gen.js"), "utf8") + "\n;Gen", ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "js", "gen-lang.js"), "utf8"), ctx, { filename: "js/gen-lang.js" }); // English / Hindi / Punjabi grammar generators
 vm.runInContext(fs.readFileSync(path.join(root, "js", "gen-sci.js"), "utf8"), ctx, { filename: "js/gen-sci.js" }); // science, physics, chemistry, accountancy, economics numericals
+vm.runInContext(fs.readFileSync(path.join(root, "js", "gen-figs.js"), "utf8"), ctx, { filename: "js/gen-figs.js" }); // drawn maths questions (Classes 4-8)
 
 let problems = 0;
 const bad = (msg) => {
@@ -31,7 +33,7 @@ const bad = (msg) => {
 const BAD_TEXT = /NaN|undefined|Infinity|\bnull\b|\de[+-]\d/;
 let made = 0;
 for (const name of Gen.names) {
-  if (/^pic[A-Z]/.test(name) && !hasPics) continue;
+  if (/^(pic|fig)[A-Z]/.test(name) && !hasPics) continue;
   const fails = {};
   for (let seed = 1; seed <= 500; seed++) {
     const q = Gen.make(name, seed * 2654435761);
@@ -101,7 +103,7 @@ for (const [subject, byClass] of Object.entries(Gen.MAP)) {
       entries++;
       if (!ids.has(id)) bad(`MAP ${subject} class ${cls}: chapter "${id}" does not exist`);
       for (const nm of names) if (!Gen.names.includes(nm)) bad(`MAP ${subject} class ${cls} "${id}": unknown generator "${nm}"`);
-      if (!hasPics && names.every((nm) => /^pic[A-Z]/.test(nm))) continue;
+      if (!hasPics && names.every((nm) => /^(pic|fig)[A-Z]/.test(nm))) continue;
       if (!Gen.questions(+cls, subject, id, 3, 7).length) bad(`MAP ${subject} class ${cls} "${id}": produced no questions`);
     }
   }
@@ -110,6 +112,7 @@ for (const [subject, byClass] of Object.entries(Gen.MAP)) {
 // ---- 3. independent recomputation of the science / physics / chemistry / accounts / economics numericals (scripts/audit-sci.js) ----
 const audited = require("./audit-sci.js").audit(Gen, bad, 300);
 console.log(`Audit: ${audited} numerical questions recomputed from their own text`);
+if (hasPics) console.log(`Figure audit: ${require("./audit-figs.js").audit(Gen, bad, 300)} drawn questions re-measured from their own svg`);
 
 console.log(`Generators: ${Gen.names.length} checked, ${made} questions made, ${entries} chapter mappings checked`);
 console.log(problems ? `${problems} problem(s) in generators` : "Generators OK");

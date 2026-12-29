@@ -678,6 +678,7 @@ for (const file of pathFiles) {
       Gen = vm.runInContext(fs.readFileSync(path.join(root, "js", "gen.js"), "utf8") + "\n;Gen", gctx);
       vm.runInContext(fs.readFileSync(path.join(root, "js", "gen-lang.js"), "utf8"), gctx);
       vm.runInContext(fs.readFileSync(path.join(root, "js", "gen-sci.js"), "utf8"), gctx);
+      vm.runInContext(fs.readFileSync(path.join(root, "js", "gen-figs.js"), "utf8"), gctx);
     }
     vm.runInContext(fs.readFileSync(path.join(root, "data", "registry.js"), "utf8"), ctx);
     vm.runInContext(fs.readFileSync(path.resolve(root, file), "utf8"), ctx, { filename: file });

@@ -1284,7 +1284,7 @@ StudyData.add(2, "english", {
         },
         { q: "What does the child look at?", options: ["the floor", "a book", "the sky", "a TV"], answer: 2, explain: "The child looks up at the sky." },
         { q: "Which animal looks down at the child?", options: ["a dog", "a horse", "a lion", "a bear"], answer: 3, explain: "A big white bear looks down." },
-        { q: "What sails on a white sea?", options: ["a ship", "a bus", "a car", "a cow"], answer: 0, explain: "A ship sails on a white sea of cloud." },
+        { noQPic: true, q: "What sails on a white sea?", options: ["a ship", "a bus", "a car", "a cow"], answer: 0, explain: "A ship sails on a white sea of cloud." },
         { q: "Which word has the ck sound?", options: ["bird", "duck", "tree", "sky"], answer: 1, explain: "Duck ends with ck." }
       ]
     },

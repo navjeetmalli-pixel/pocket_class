@@ -258,6 +258,16 @@ StudyData.addPath("maths", {
 - `own` is stored as a normal chapter under class `0`, subject `path-{subject}`, chapter id = the level id. Keys therefore look like `0/path-maths/fractions-0/q1x2y3z`. `id` is set to the level id, and `title`, `section`, `summary` default to the level's title, the topic's title and the level's goal if left out. It must still pass the normal chapter checks (notes, 3+ terms, 5+ quiz, no HTML or LaTeX).
 - Practice shows the level's own chapter notes, or the first referenced chapter's first two note topics.
 
+## Drawn maths questions (js/gen-figs.js)
+
+Classes 4–8 maths generators whose names start with `fig` draw a figure from the same random numbers as the question.
+
+- The figure must be true to scale and must never print or read out (`picAlt`) a value marked "?".
+- Lines and text use `currentColor` (light, dark and print); fills are mid-tones; never rely on colour alone.
+- At most 2 steps: the "Put in order" game shows a question without its picture and needs 3.
+- A new generator needs a reader in `scripts/audit-figs.js` that re-measures the answer from the svg (run by `node scripts/validate.js`).
+- Map it only to chapters that teach it, with `MAPS` at the end of the file.
+
 ## How the games read content
 
 Games (see "Games" in README.md) are built from existing chapters; there is nothing extra to write, but what you write decides what they offer:

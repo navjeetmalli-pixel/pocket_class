@@ -47,6 +47,8 @@ run("data/games/timelines.js");
 run("js/gen.js");
 run("js/gen-lang.js");
 run("js/gen-sci.js");
+run("js/pics.js");
+run("js/gen-figs.js");
 run("js/derive.js");
 run("js/objectives.js");
 // Labs: labs.js first, then each lab; a lab that needs a browser to load is skipped (it only adds to the "labs" count).

@@ -6,6 +6,9 @@
 //                                            class, subject, chapter, picture, question, right answer, all options.
 //                                            A picture above a question must never answer it or argue with it, so this
 //                                            list is what a teacher reads to check that. Pipe it to a file.
+//   node scripts/check-pictures.js --list-options
+//                                            every question whose answers are ALL pictures, one per line: class, subject,
+//                                            chapter, question, right answer, and "option=picture" for each option.
 //   (scripts/validate.js runs it with --brief: the totals only. It never fails the build.)
 //
 // Per class and subject: questions whose options ALL have pictures (shown as picture answers), questions with a picture of
@@ -20,7 +23,9 @@ const vm = require("vm");
 const root = path.join(__dirname, "..");
 const brief = process.argv.includes("--brief");
 const listMode = process.argv.includes("--list");
+const optionsMode = process.argv.includes("--list-options");
 const listed = [];
+const listedOptions = [];
 
 const ctx = vm.createContext({ console });
 ctx.globalThis = ctx;
@@ -61,6 +66,7 @@ for (const cls of [1, 2, 3]) {
         r.q++;
         total.q++;
         if (opts) { r.all++; total.all++; }
+        if (opts && optionsMode) listedOptions.push([cls, subject, ch.id, String(q.q).replace(/\s+/g, " "), q.options[q.answer], q.options.map((o, i) => `${o}=${opts[i].key}`).join(" | ")].join("\t"));
         if (qp) { r.qp++; total.qp++; if (listMode) listed.push([cls, subject, ch.id, qp.key || qp.label, String(q.q).replace(/\s+/g, " "), q.options[q.answer], q.options.join(" | ")].join("\t")); }
         if (opts && qp) { r.both++; total.both++; }
         if (!opts && !qp) { r.none++; total.none++; }
@@ -78,6 +84,11 @@ for (const cls of [1, 2, 3]) {
       }
     }
   }
+}
+
+if (optionsMode) {
+  fs.writeSync(1, [["class", "subject", "chapter", "question", "right answer", "option=picture"].join("\t"), ...listedOptions].join("\n") + "\n");
+  process.exit(0);
 }
 
 if (listMode) {

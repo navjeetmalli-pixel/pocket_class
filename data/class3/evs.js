@@ -918,7 +918,7 @@ StudyData.add(3, "evs", {
           explain: "Washing hands before eating removes germs from our hands."
         },
         {
-          q: "Germs can spread through:",
+          noPic: true, q: "Germs can spread through:",
           options: ["Freshly washed clothes","Boiled water","Clean soap","Dirty hands"],
           answer: 3,
           explain: "Germs spread easily through dirty hands, food and water."

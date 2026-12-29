@@ -28,6 +28,8 @@ const run = (file) => vm.runInContext(fs.readFileSync(path.join(root, file), "ut
 run("js/gen.js");
 run("js/gen-lang.js");
 run("js/gen-sci.js");
+run("js/pics.js");
+run("js/gen-figs.js");
 vm.runInContext("globalThis.Gen = Gen;", ctx);
 vm.runInContext(
   `

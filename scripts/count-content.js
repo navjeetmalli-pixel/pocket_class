@@ -127,12 +127,12 @@ for (const t of timelines) {
   n.timelineEvents += len(t.events);
 }
 
-// Generator types: the question generators in js/gen.js, plus the ones js/gen-lang.js and js/gen-sci.js add (Gen.add).
+// Generator types: the question generators in js/gen.js, plus the ones js/gen-lang.js, gen-sci.js and gen-figs.js add (Gen.add).
 let genTypes = 0;
 try {
   const g = vm.createContext({ console, Math, Date, Number, String, Array, Object, Set, Map, Intl });
   g.globalThis = g;
-  for (const f of ["data/registry.js", "js/gen.js", "js/gen-lang.js", "js/gen-sci.js"]) vm.runInContext(read(f), g, { filename: f });
+  for (const f of ["data/registry.js", "js/gen.js", "js/gen-lang.js", "js/gen-sci.js", "js/gen-figs.js"]) vm.runInContext(read(f), g, { filename: f });
   genTypes = vm.runInContext("Gen.names.length", g);
 } catch (e) {
   console.error("Could not load the generators:", e.message);
@@ -165,6 +165,7 @@ try {
   drun("js/gen.js");
   drun("js/gen-lang.js");
   drun("js/gen-sci.js");
+  drun("js/gen-figs.js");
   vm.runInContext("const t = (s) => s; const I18N = {};", dctx);
   drun("js/labs/india-map.js");
   const Derive = vm.runInContext(read("js/derive.js") + "\n;Derive", dctx);

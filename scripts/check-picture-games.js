@@ -29,6 +29,7 @@ run("js/gen.js");
 run("js/gen-lang.js");
 run("js/gen-sci.js");
 run("js/pics.js");
+run("js/gen-figs.js");
 run("js/picdict.js");
 vm.runInContext(
   `

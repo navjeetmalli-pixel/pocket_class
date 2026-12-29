@@ -72,6 +72,9 @@
      Their question wording, for the teacher's review:  Hindi "<word> का चित्र कौन-सा है?" (which picture is the <word>), "यह क्या है?" (what is this?), "यह <word> है।" (this is a <word>);
      Punjabi "<word> ਦੀ ਤਸਵੀਰ ਕਿਹੜੀ ਹੈ?", "ਇਹ ਕੀ ਹੈ?", "ਇਹ <word> ਹੈ।". Used for: fruit, vegetable, animal, bird, vehicle, things at home, things at school, parts of the body, clothes, flowers, food, sky and nature, jobs.
      "What is this?" (and the Hindi / Punjabi forms) never shows picture cards for its answers: the picture above the question is the clue.
+   BATCH 5 (more Classes 1-3 answer cards). The words are the lines at the end of IDEAS below, in the same "picture | English | Hindi | Punjabi"
+     form. They are answers only: never drawn above a question or in notes. "top" shows the spinning top only when the question is about a toy.
+     Longer English answers ending in "day" or "night" ("A Rainy Day") take no picture from that last word.
    Please check each Hindi and Punjabi spelling and meaning. Colours, numbers and shapes follow the table.
    --------------------------------------------------------------------------------------------------------------- */
 (function (root) {
@@ -447,6 +450,67 @@
     "high | high | |",
     "big | huge | |",
     "fast | quickly | |",
+    /* batch 5 (answers only, so none of these can sit above a question): drawn for Classes 1-3 answer cards */
+    "calf | calf | बछड़ा | ਵੱਛਾ",
+    "kitten | kitten | | ਬਲੂੰਗੜਾ",
+    "foal | foal | बछेड़ा | ਵਛੇਰਾ",
+    "flour | flour, atta | आटा | ਆਟਾ",
+    "utensils | utensils | बर्तन | ਭਾਂਡੇ",
+    "clothes | clothes | कपड़े | ਕੱਪੜੇ",
+    "safety-pin | pin, safety pin | |",
+    "feather | feather | |",
+    "spinning-top | spinning top | लट्टू | ਲਾਟੂ",
+    "night | night | रात | ਰਾਤ",
+    "day | day | दिन | ਦਿਨ",
+    "fair | mela | मेला | ਮੇਲਾ",
+    "nest | nest | घोंसला | ਆਲ੍ਹਣਾ",
+    "beehive | beehive, hive | छत्ता | ਛੱਤਾ",
+    "burrow | burrow | | ਖੁੱਡ",
+    "cave | cave | गुफा | ਗੁਫਾ, ਗੁਫ਼ਾ",
+    "postman | postman | डाकिया | ਡਾਕੀਆ",
+    "shop | shop | दुकान | ਦੁਕਾਨ",
+    "swing | swing | झूला | ਝੂਲਾ, ਪੀਂਘ",
+    "biscuits | biscuit, biscuits | बिस्कुट | ਬਿਸਕੁਟ",
+    "jam | jam | |",
+    "curd | curd | दही | ਦਹੀਂ",
+    "wheel | wheel | पहिया | ਪਹੀਆ",
+    "paper | paper | कागज़ | ਕਾਗਜ਼",
+    "wood | wood | लकड़ी | ਲੱਕੜ, ਲੱਕੜੀ",
+    "stick | stick | छड़ी, डंडा | ਸੋਟੀ, ਡੰਡਾ",
+    "cage | cage | पिंजरा | ਪਿੰਜਰਾ",
+    "newspaper | newspaper | अखबार, अख़बार | ਅਖਬਾਰ, ਅਖ਼ਬਾਰ",
+    "plant | plant, sapling | पौधा | ਪੌਦਾ",
+    "desert | desert | रेगिस्तान | ਰੇਗਿਸਤਾਨ, ਮਾਰੂਥਲ",
+    "wall | wall | दीवार | ਕੰਧ",
+    "corn | corn, maize | भुट्टा | ਛੱਲੀ",
+    "bowl | bowl | कटोरा, कटोरी | ਕਟੋਰਾ, ਕਟੋਰੀ",
+    "sharpener | sharpener | |",
+    "litchi | litchi, lychee | लीची | ਲੀਚੀ",
+    "pill | pill | |",
+    "chess | chess | शतरंज | ਸ਼ਤਰੰਜ",
+    "sick | sick, ill | बीमार | ਬੀਮਾਰ, ਬਿਮਾਰ",
+    /* batch 5: more words for drawings that were already there (also answers only) */
+    "lamb | | | ਲੇਲਾ",
+    "ox | | | ਬੈਲ",
+    "cold | | ठण्डा | ਠੰਢਾ",
+    "pillow | | नरम |",
+    "globe | | धरती, पृथ्वी | ਧਰਤੀ",
+    "angry | | गुस्सा, नाराज़ | ਗੁੱਸੇ",
+    "bee | | | ਮਧੂ ਮੱਖੀ, ਸ਼ਹਿਦ ਦੀ ਮੱਖੀ",
+    "ice-cream/icecream | | | ਆਈਸਕ੍ਰੀਮ",
+    "bread | | | ਡਬਲ ਰੋਟੀ",
+    "police | | | ਪੁਲਿਸ",
+    "scooter | | | ਸਕੂਟਰ",
+    "jeep | | | ਜੀਪ",
+    "helicopter | | | ਹੈਲੀਕਾਪਟਰ",
+    "rocket | | | ਰਾਕੇਟ",
+    "rainbow | | | ਸਤਰੰਗੀ ਪੀਂਘ",
+    "radio | | | ਰੇਡੀਓ",
+    "television | | | ਟੀਵੀ, ਟੈਲੀਵਿਜ਼ਨ",
+    "toothbrush | | | ਟੁੱਥਬਰੱਸ਼",
+    "giraffe | | | ਜਿਰਾਫ਼",
+    "zebra | | | ਜ਼ੈਬਰਾ",
+    "eraser | | रबड़ | ਰਬੜ",
   ];
 
   /* ---------- text normalising ---------- */
@@ -534,6 +598,7 @@
     split(p[1] || "").concat(split(p[2] || ""), split(p[3] || "")).forEach(function (w) { var k = norm(w); if (k && !ITEM[k]) { add(ITEM, w, name); OPT[k] = 1; } });
   });
   ["eye", "ear", "nose", "mouth", "hand", "leg", "foot", "tooth", "tongue", "head", "hair", "finger", "thumb", "arm", "face", "lips", "tail", "wing"].forEach(function (n) { KINDS[n] = "body"; });
+  KINDS.wheel = "body"; // a part of a thing, like legs: "How many wheels does a bicycle have?" keeps its cycle to count
 
   Object.keys(COLOUR_WORDS).forEach(function (c) {
     var p = COLOUR_WORDS[c].split("|");
@@ -567,6 +632,8 @@
   /* ---------- words that two things share: the question decides ---------- */
   var COLOURISH = /colou?r|rainbow|paint|crayon|flag|mix|shade/;
   var AMBIG = {
+    // "top": the toy, not the upper part ("the opposite of up") nor a word in a rhyme
+    top: function (c) { return /\btoy|spin|\bfly\b|\bdoll\b|\bkite\b/.test(c) && !/opposite|rhym/.test(c) ? { kind: "idea", name: "spinning-top" } : null; }, // idea: answer cards only
     bat: function (c) {
       if (/cricket|wicket|stump|batsman|\bball\b|\bplay|\bgame|\bsport|\bhit\b|\bruns?\b|\bout\b/.test(c)) return { kind: "item", name: "cricket-bat/cricketbat" };
       if (/\bfly|\bflies|night|animal|wings?\b|cave|mammal|dark|\bhang/.test(c)) return { kind: "item", name: "bat-animal" };
@@ -650,7 +717,7 @@
         if (!r) return null;
         if (r.kind === "colour") return { kind: "colour", name: r.name, key: "colour:" + r.name, label: w };
         c = resolveName(r.name);
-        return c ? { kind: "item", name: c, key: "item:" + c, label: w, abstract: !!ABSTRACT[c] } : { kind: "item", name: null, key: "item:" + r.name, label: w };
+        return c ? { kind: r.kind, name: c, key: "item:" + c, label: w, abstract: !!ABSTRACT[c] } : { kind: "item", name: null, key: "item:" + r.name, label: w };
       }
       if ((r = SPECIAL[f[i]])) return { kind: r.kind, name: r.name, key: r.kind + ":" + r.name, label: w };
       if ((r = ITEM[f[i]])) {
@@ -681,6 +748,8 @@
     // "soap and water", "rice or dal", "leaves from trees": the last word is only part of the answer, so no picture
     if (!w || !/^[a-z-]+( [a-z-]+){1,2}$/.test(w) || HEAD_BLOCK.test(w) || /\b(and|or|from|without|with|but|nor)\b/.test(w)) return null;
     var parts = w.split(" ");
+    // "brushing every day", "A Rainy Day", "good night": not a picture of daytime (a sun) or of night
+    if (/^(day|days|night|nights)$/.test(parts[parts.length - 1])) return null;
     if (NUMWORDS.test(parts[0]) || /^(no|not|one|zero|many|few|all|any|every|each|more|less|most|least)$/.test(parts[0])) return null;
     return describe(parts[parts.length - 1], ctx, sibs);
   }
@@ -697,7 +766,8 @@
     var q = (o && o.q) || "", ctx = String(q).toLowerCase(), out = [], seen = {}, i, r, wf, nm;
     if (!options || options.length < 2 || options.length > 4 || !root.Pics) return null;
     // spelling, plural and tense questions are about the written word: a picture would hide the mistake ("boxs" must not look like a box)
-    if (/\b(plural|singular|spell|spelling|spelt|past tense|verb form)\b/.test(ctx)) return null;
+    // ("which word is plural?" must not show one boy for "लड़के")
+    if (/\b(plurals?|singulars?|spell|spelling|spelt|past tense|verb form)\b|वचन|ਵਚਨ/.test(ctx)) return null;
     // "What is this?" (a picture above the question, the answer is its NAME): picture cards would show the answer
     if (/^(what is this(?! shape)|यह क्या है|ਇਹ ਕੀ ਹੈ)/.test(ctx.trim())) return null;
     wf = /\b(begins?|starts?|ends?|rhymes?|rhyming|letters?|syllables?)\b|\bthe [a-z]{1,3} sound\b/.test(ctx);

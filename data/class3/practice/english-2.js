@@ -122,11 +122,11 @@ StudyData.addPractice(3, "english", {
   },
   "paper-boats": {
     mcq: [
-      { q: "What did Meena put in the stream?", options: ["Paper boats","Stones","Flowers","Sticks"], answer: 0, explain: "She put paper boats in the water.", level: 1 },
+      { noPic: true, q: "What did Meena put in the stream?", options: ["Paper boats","Stones","Flowers","Sticks"], answer: 0, explain: "She put paper boats in the water.", level: 1 },
       { q: "Where was the stream?", options: ["Near a temple","Near the bamboo bridge","Near a school","Near a market"], answer: 1, explain: "It was near the bamboo bridge.", level: 1 },
       { q: "Why was Meena angry?", options: ["She lost her bag","She was hungry","A boy overturned her boats","It was raining"], answer: 2, explain: "The naughty boy kept overturning her boats.", level: 1 },
       { q: "What did Meena do to help the boy?", options: ["Shouted again","Went home","Gave him a toy","Showed him how to make a boat"], answer: 3, explain: "She showed him how to fold and re-fold paper.", level: 1 },
-      { q: "What colour was the paper Meena took out?", options: ["Coloured paper","Only white","Only black","Newspaper"], answer: 0, explain: "She had coloured paper of different sizes.", level: 1 },
+      { noPic: true, q: "What colour was the paper Meena took out?", options: ["Coloured paper","Only white","Only black","Newspaper"], answer: 0, explain: "She had coloured paper of different sizes.", level: 1 },
       { q: "Fill in: Rani likes kites. ___ flies them every day.", options: ["He","She","It","They"], answer: 1, explain: "Rani is a girl, so we use **she**.", level: 2 },
       { q: "Fill in: The ball is ___ the box. (It is inside the box.)", options: ["on","under","in","he"], answer: 2, explain: "The ball is **in** the box.", level: 2 },
       { q: "The bat is ___ the bed (it is lying on top).", options: ["under","in","she","on"], answer: 3, explain: "**On** means on top of.", level: 2 },

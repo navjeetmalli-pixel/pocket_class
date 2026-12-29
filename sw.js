@@ -1,7 +1,7 @@
 // Offline support: caches the app shell on first visit, plus each class's index and each subject's data once it's opened.
 // Online, files come fresh from the network (and refresh the cache);
 // offline or on a very slow connection, the cached copy is used.
-const CACHE = "pocket-class-v77";
+const CACHE = "pocket-class-v78";
 
 const FILES = [
   "./",
@@ -40,6 +40,7 @@ const FILES = [
   "js/gen.js",
   "js/gen-lang.js",
   "js/gen-sci.js",
+  "js/gen-figs.js",
   "js/derive.js",
   "js/sims.js",
   "js/games/engine.js",
