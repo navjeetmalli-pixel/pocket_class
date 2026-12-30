@@ -32,7 +32,7 @@ StudyData.addDiagrams(9, "sst", {
     {
       title: "Interior of the Earth",
       caption: "The Earth has a thin **crust**, a thick hot **mantle** and a **core** with a fluid outer part and a solid inner part. Layer thicknesses are not drawn exactly to scale (the crust is exaggerated).",
-      svg: `<svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="0 0 570 340" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
 <defs><marker id="ar-c9-sst-2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker></defs>
 <circle cx="170" cy="170" r="150" fill="var(--dg-fill)" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/>
 <circle cx="170" cy="170" r="141" fill="var(--dg-fill)" fill-opacity="0.55" stroke="currentColor" stroke-width="1.6"/>

@@ -360,7 +360,7 @@ StudyData.addDiagrams(12, "maths", {
     {
       title: "Additive property of definite integrals",
       caption: "For a < c < b, the area under y = f(x) from a to b is **the area from a to c (A₁) plus the area from c to b (A₂)**. This property is used to split integrals such as the integral of |x − 2| at the point where the expression changes sign.",
-      svg: `<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="0 0 560 312" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-m12-7-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
   <line x1="44" y1="235" x2="500" y2="235" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar-m12-7-3)"/>
   <line x1="60" y1="247" x2="60" y2="43" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar-m12-7-3)"/>
@@ -494,11 +494,11 @@ StudyData.addDiagrams(12, "maths", {
     {
       title: "Angle between two lines from their direction vectors",
       caption: "The angle θ between two lines is the angle between their direction vectors b₁ and b₂: **cos θ = |b₁·b₂| / (|b₁||b₂|)**. For skew lines, shift one line parallel to itself until the lines meet and measure the angle there.",
-      svg: `<svg viewBox="0 40 560 260" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor"><defs><marker id="ar-m12-11-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar-m12-11-2x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker></defs>
+      svg: `<svg viewBox="0 8 560 292" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor"><defs><marker id="ar-m12-11-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar-m12-11-2x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker></defs>
   <line x1="147.7" y1="210.5" x2="463.8" y2="85.3" stroke="currentColor" stroke-width="1.6"/><line x1="220.2" y1="233.3" x2="313.9" y2="34.3" stroke="currentColor" stroke-width="1.6"/>
   <line x1="250" y1="170" x2="389.5" y2="114.8" stroke="var(--dg-accent)" stroke-width="2" marker-end="url(#ar-m12-11-2x)"/><line x1="250" y1="170" x2="299" y2="65.9" stroke="var(--dg-accent)" stroke-width="2" marker-end="url(#ar-m12-11-2x)"/>
   <path d="M305.8 147.9 A60 60 0 0 0 275.5 115.7" fill="none" stroke="currentColor"/>
-  <text x="318" y="143" >θ</text>
+  <text x="306" y="124" text-anchor="middle" >θ</text>
   <text x="472.5" y="87.5" >ℓ₁</text><text x="320" y="25.8" >ℓ₂</text>
   <text x="385.5" y="132.8" font-style="italic" fill="var(--dg-accent)">b₁</text><text x="309" y="65.9" font-style="italic" fill="var(--dg-accent)">b₂</text>
   <circle cx="250" cy="170" r="3.5"/>

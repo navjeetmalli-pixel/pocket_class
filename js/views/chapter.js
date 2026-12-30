@@ -351,7 +351,7 @@
     return `<p class="small muted sec-lead">${t("Pictures and diagrams for this chapter. Look first, then read the caption.")}</p>
       <div class="stack">${diagrams
         .map(
-          (d) => `<figure class="card diagram"><h3>${esc(d.title)}${Speech.btn(c, subj.id, `${d.title}. ${d.caption || ""}`)}</h3><div class="diagram-art" role="img" aria-label="${esc(d.title)}">${d.svg}</div>${d.caption ? `<figcaption>${rich(d.caption)}</figcaption>` : ""}</figure>`
+          (d) => diagramFigure(d, Speech.btn(c, subj.id, `${d.title}. ${d.caption || ""}`))
         )
         .join("")}</div>`;
   }

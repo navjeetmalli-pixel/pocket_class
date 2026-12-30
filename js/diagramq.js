@@ -61,7 +61,9 @@ const DiagramQ = (() => {
     const ids = [...new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))], sfx = `-q${++uid}`;
     for (const id of ids) out = out.split(`id="${id}"`).join(`id="${id}${sfx}"`).split(`url(#${id})`).join(`url(#${id}${sfx})`).split(`href="#${id}"`).join(`href="#${id}${sfx}"`);
     if (dia.crop) out = out.replace(/viewBox="[^"]*"/, `viewBox="${dia.crop.join(" ")}"`);
-    const label = `${diagram.title}${dia.as ? `, with one part marked ${dia.as}` : ""}`.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    // The title is left out when it holds an option ("Dispersion of white light" for "What is this called?").
+    const told = options.some((o) => ` ${plain(diagram.title).toLowerCase()} `.includes(plain(o).toLowerCase()));
+    const label = `${told ? "Diagram" : diagram.title}${dia.as ? `, with one part marked ${dia.as}` : ""}`.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     // Tall pictures are made narrower, so that the options stay on the screen (at most 340px high).
     const [, , w, h] = (/viewBox="([^"]*)"/.exec(out) || ["", "0 0 560 300"])[1].trim().split(/[\s,]+/).map(Number);
     const wide = Math.min(560, Math.round((340 * w) / h));

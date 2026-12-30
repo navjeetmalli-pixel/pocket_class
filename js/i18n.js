@@ -3585,3 +3585,15 @@ Object.assign(I18N.hi, {
   "For internal assessment only: not in the 2026–27 board exam.": "केवल आंतरिक मूल्यांकन के लिए: 2026–27 की बोर्ड परीक्षा में नहीं।",
   "Not in the 2026–27 syllabus. Kept for extra reading.": "2026–27 के पाठ्यक्रम में नहीं। अतिरिक्त पढ़ाई के लिए रखा गया है।",
 });
+
+// Tap to enlarge a diagram (js/zoom.js).
+Object.assign(I18N.pa, {
+  "Enlarge": "ਵੱਡਾ ਵੇਖੋ",
+  "Diagram": "ਚਿੱਤਰ",
+  "Tap the picture to zoom in. Drag to move it.": "ਵੱਡਾ ਕਰਨ ਲਈ ਚਿੱਤਰ ਨੂੰ ਛੂਹੋ। ਹਿਲਾਉਣ ਲਈ ਖਿੱਚੋ।",
+});
+Object.assign(I18N.hi, {
+  "Enlarge": "बड़ा देखें",
+  "Diagram": "चित्र",
+  "Tap the picture to zoom in. Drag to move it.": "बड़ा करने के लिए चित्र को छुएँ। हिलाने के लिए खींचें।",
+});

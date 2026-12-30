@@ -4,7 +4,7 @@ StudyData.addDiagrams(9, "maths", {
     {
       title: "The Cartesian plane: axes, origin and quadrants",
       caption: "The x-axis (X′OX) and y-axis (Y′OY) meet at the origin O(0, 0) and divide the plane into four quadrants. The **signs of (x, y)** are (+, +) in I, (−, +) in II, (−, −) in III and (+, −) in IV.",
-      svg: `<svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="0 -6 560 354" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-n9-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
   <line x1="140" y1="30" x2="140" y2="310" stroke="var(--dg-muted)" stroke-width="0.6" opacity="0.4"/>
   <line x1="168" y1="30" x2="168" y2="310" stroke="var(--dg-muted)" stroke-width="0.6" opacity="0.4"/>

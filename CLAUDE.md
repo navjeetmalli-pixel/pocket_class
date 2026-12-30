@@ -64,6 +64,7 @@ node scripts/count-content.js [--store]   # totals for README / STORE_LISTING (-
   - It still applies with `?lock=1` / `window.POCKET_LOCK` (tests, store screenshots). To lock the apps again, add `Native.is ||` back to `applies` and use the `--store` counts in STORE_LISTING.md.
 - `js/games/trace.js`: letter tracing is hidden (`STROKES_REVIEWED = false`) until a teacher checks `docs/strokes.html`. `window.POCKET_PREVIEW = true` shows it.
 - `js/util.js` `printPage()`: use this to print; `window.print()` does nothing in the app web views.
+- `js/zoom.js`: tap to enlarge a labelled diagram (full screen). Notes use `diagramFigure()`, questions `picHTML()` (both in `js/util.js`).
 - `js/pin.js`: parent PIN (Parent area, delete student, reset, restore). Stored as `pin` {salt, hash} with the device settings.
 - `js/views/offline.js`: offline packs (website). Data files live in the `pocket-class-data` cache, which updates keep (sw.js).
 - `data/glossary.js`: key terms in Hindi/Punjabi (Classes 1–12 non-language subjects, about 3,200) for the lesson language (`profile.learnLang`); unreviewed draft.

@@ -479,7 +479,7 @@ const Guided = (() => {
     const figs = D.diagramsFor(s.c, s.subj.id, s.ch.id);
     return `
       <p class="g-lead">${t("Look at the picture first. What do you notice? Which parts do you already know?")}</p>
-      ${figs.map((d) => `<figure class="card diagram"><h3>${esc(d.title)}</h3><div class="diagram-art" role="img" aria-label="${esc(d.title)}">${d.svg}</div>${d.caption ? `<figcaption>${rich(d.caption)}</figcaption>` : ""}</figure>`).join("")}
+      ${figs.map((d) => diagramFigure(d)).join("")}
       ${nav()}`;
   }
 
@@ -649,7 +649,7 @@ const Guided = (() => {
     const o = s.objs.find((x) => x.id === id);
     const figs = D.diagramsFor(s.c, s.subj.id, s.ch.id);
     let body;
-    if (figs.length) body = figs.map((d) => `<figure class="card diagram"><h3>${esc(d.title)}</h3><div class="diagram-art" role="img" aria-label="${esc(d.title)}">${d.svg}</div>${d.caption ? `<figcaption>${rich(d.caption)}</figcaption>` : ""}</figure>`).join("");
+    if (figs.length) body = figs.map((d) => diagramFigure(d)).join("");
     else if (s.simId && typeof Sims !== "undefined") body = Sims.cards(s.c, s.subj, s.ch);
     else if (s.gameType) body = gameBox();
     else body = `<dl class="terms card">${(s.ch.terms || []).slice(0, 8).map((x) => `<div><dt>${rich(x.term)}${Views._.termAltHTML(x.term)}</dt><dd>${rich(x.meaning)}</dd></div>`).join("")}</dl>`;

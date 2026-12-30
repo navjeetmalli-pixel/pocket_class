@@ -10,10 +10,16 @@ const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").repl
 // Only Classes 1-5 (body[data-band] 1-2 and 3-5) get word pictures. A question can opt out with noPic: true.
 const picsOn = () => typeof PicDict !== "undefined" && !!document.body && (document.body.dataset.band === "1-2" || document.body.dataset.band === "3-5");
 
+// "Enlarge" under a labelled diagram; js/zoom.js opens it (and the drawing itself) on the full screen.
+const zoomBtn = () => (typeof Zoom !== "undefined" && Zoom.ok() ? `<button class="zoom-btn" type="button">${icon("zoom")} ${t("Enlarge")}</button>` : "");
+// A diagram of the notes: title, drawing, caption. `extra` goes beside the title (the read-aloud button).
+const diagramFigure = (d, extra = "") =>
+  `<figure class="card diagram"><h3>${esc(d.title)}${extra}</h3><div class="diagram-art" role="img" aria-label="${esc(d.title)}">${d.svg}</div>${zoomBtn()}${d.caption ? `<figcaption>${rich(d.caption)}</figcaption>` : ""}</figure>`;
+
 // Picture for a question. A made-up question carries its own svg (it.pic, already labelled); otherwise the picture dictionary
 // may give one (a shape named in the question, or the one thing it talks about), never one that is among the options.
 const picHTML = (it) => {
-  if (it && typeof it.pic === "string" && it.pic) return `<div class="q-pic${it.pic.startsWith('<svg class="dia-svg"') ? " q-dia diagram-art" : ""}">${it.pic}</div>`;
+  if (it && typeof it.pic === "string" && it.pic) return `<div class="q-pic${it.pic.startsWith('<svg class="dia-svg"') ? " q-dia diagram-art" : ""}">${it.pic}${it.pic.startsWith('<svg class="dia-svg"') ? zoomBtn() : ""}</div>`;
   if (!it || !picsOn()) return "";
   const p = PicDict.forQuestion(it);
   return p ? `<div class="q-pic q-pic-word">${p.svg}</div>` : "";
@@ -209,6 +215,7 @@ const ICONS = {
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
   progress: '<path d="M3 21h18"/><path d="M6 17v-5"/><path d="M11 17V7"/><path d="M16 17v-8"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/>',
   settings: '<path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/>',
   back: '<path d="m15 18-6-6 6-6"/>',
   next: '<path d="m9 18 6-6-6-6"/>',

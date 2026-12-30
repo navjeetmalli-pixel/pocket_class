@@ -449,7 +449,7 @@ StudyData.addDiagrams(8, "maths", {
     {
       title: "A ladder against a wall",
       caption: "A 10 m ladder with its foot 6 m from the wall reaches a height h where h² + 6² = 10². So h² = 64 and **h = 8 m**.",
-      svg: `<svg viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="0 0 560 276" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <line x1="76" y1="230" x2="66" y2="220" stroke="var(--dg-muted)" stroke-width="1"/>
   <line x1="76" y1="210" x2="66" y2="200" stroke="var(--dg-muted)" stroke-width="1"/>
   <line x1="76" y1="190" x2="66" y2="180" stroke="var(--dg-muted)" stroke-width="1"/>

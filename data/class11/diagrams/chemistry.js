@@ -41,7 +41,7 @@ StudyData.addDiagrams(11, "chemistry", {
     {
       title: "Energy levels and spectral series of hydrogen",
       caption: "Electron jumps **down** to a lower level emit light of energy **ΔE = E₂ − E₁** (E(n) = −13.6/n² eV). Jumps ending on **n = 1** form the **Lyman** series (UV), **n = 2** the **Balmer** series (visible), and **n = 3, 4, 5** the **Paschen, Brackett, Pfund** series (infrared). Levels get closer together as n increases.",
-      svg: `<svg viewBox="0 0 560 358" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="-8 0 568 358" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-c11c-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar-c11c-2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker><marker id="ar-c11c-2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L1 5z" fill="var(--dg-accent)"/></marker></defs>
   <line x1="26" y1="330" x2="26" y2="14" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar-c11c-2)"/>
   <text x="14" y="175" text-anchor="middle" transform="rotate(-90 14 175)">Energy</text>
@@ -463,7 +463,7 @@ StudyData.addDiagrams(11, "chemistry", {
     {
       title: "Molecular orbital diagram of O₂",
       caption: "Two 2s and two 2p atomic orbitals of each O atom combine to form bonding (lower) and antibonding (*, higher) MOs. For O₂ (and F₂) the order is **σ2pz below π2p**. The 12 valence electrons give **Nb = 8, Na = 4**, so bond order = ½(8 − 4) = **2**, and the two unpaired electrons in π* make O₂ **paramagnetic**. (In N₂ and lighter molecules, π2p lies below σ2pz.)",
-      svg: `<svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="-10 0 570 360" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-c11c-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar-c11c-9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker><marker id="ar-c11c-9h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L1 5z" fill="var(--dg-accent)"/></marker></defs>
   <line x1="24" y1="330" x2="24" y2="22" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar-c11c-9)"/>
   <text x="12" y="176" text-anchor="middle" transform="rotate(-90 12 176)">Energy</text>
@@ -530,7 +530,7 @@ StudyData.addDiagrams(11, "chemistry", {
     {
       title: "Enthalpy diagrams: exothermic and endothermic reactions",
       caption: "In an **exothermic** reaction the products have **lower enthalpy** than the reactants, so **ΔH is negative** and heat is released to the surroundings. In an **endothermic** reaction the products have **higher enthalpy**, so **ΔH is positive** and heat is absorbed.",
-      svg: `<svg viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="0 0 568 270" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-c11c-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar-c11c-10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker><marker id="ar-c11c-10h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L1 5z" fill="var(--dg-accent)"/></marker></defs>
   <line x1="30" y1="230" x2="30" y2="30" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar-c11c-10)"/>
   <text x="22" y="130" text-anchor="middle" transform="rotate(-90 22 130)">Enthalpy, H</text>
@@ -559,7 +559,7 @@ StudyData.addDiagrams(11, "chemistry", {
     {
       title: "Hess's law: formation of CO₂ in one step or two",
       caption: "The enthalpy change depends only on the **initial and final states**, not on the route. Burning C directly to CO₂ gives ΔH = −393.5 kJ mol⁻¹. Going through CO gives ΔH₁ + ΔH₂ = −110.5 + (−283.0), which is the **same** −393.5 kJ mol⁻¹.",
-      svg: `<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+      svg: `<svg viewBox="-10 0 570 320" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
   <defs><marker id="ar-c11c-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar-c11c-11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dg-accent)"/></marker><marker id="ar-c11c-11h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L1 5z" fill="var(--dg-accent)"/></marker></defs>
   <line x1="24" y1="256.75" x2="24" y2="24" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar-c11c-11)"/>
   <text x="12" y="140" text-anchor="middle" transform="rotate(-90 12 140)">Enthalpy, H</text>
